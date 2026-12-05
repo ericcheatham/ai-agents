@@ -1,0 +1,140 @@
+{
+ "daily": {
+  "data": [
+   {
+    "calendarDate": "2026-11-29",
+    "movement": {
+     "steps": {
+      "goal": 10000,
+      "value": 12000
+     }
+    },
+    "heartRate": {
+     "minValue": 44,
+     "maxValue": 160,
+     "restingValue": 50
+    },
+    "stress": {
+     "avgLevel": 28,
+     "qualifier": "balanced"
+    },
+    "bodyBattery": {
+     "minValue": 20,
+     "maxValue": 95
+    },
+    "intensityMinutes": {
+     "moderate": 10,
+     "vigorous": 40
+    }
+   },
+   {
+    "calendarDate": "2026-11-30",
+    "movement": {
+     "steps": {
+      "value": 8000
+     }
+    },
+    "heartRate": {
+     "restingValue": 52
+    },
+    "stress": {
+     "avgLevel": 35
+    },
+    "bodyBattery": {
+     "minValue": 15,
+     "maxValue": 80
+    },
+    "intensityMinutes": {
+     "moderate": 0,
+     "vigorous": 25
+    }
+   }
+  ]
+ },
+ "sleep": [
+  {
+   "calendarDate": "2026-11-29",
+   "sleepTimeSeconds": 28800,
+   "deepSleepSeconds": 5400,
+   "remSleepSeconds": 6000,
+   "awakeCount": 1,
+   "sleepScores": {
+    "overall": {
+     "value": 85,
+     "qualifierKey": "GOOD"
+    }
+   }
+  },
+  {
+   "calendarDate": "2026-11-30",
+   "sleepTimeSeconds": 21600,
+   "sleepScores": {
+    "overall": {
+     "value": 55,
+     "qualifierKey": "POOR"
+    }
+   }
+  }
+ ],
+ "hrv": {
+  "hrvSummaries": [
+   {
+    "calendarDate": "2026-11-29",
+    "weeklyAvg": 60,
+    "lastNightAvg": 62,
+    "status": "BALANCED",
+    "baseline": {
+     "balancedLow": 50,
+     "balancedUpper": 66
+    }
+   },
+   {
+    "calendarDate": "2026-11-30",
+    "weeklyAvg": 59,
+    "lastNightAvg": 48,
+    "status": "UNBALANCED",
+    "baseline": {
+     "balancedLow": 50,
+     "balancedUpper": 66
+    }
+   }
+  ]
+ },
+ "body_battery": [
+  {
+   "date": "2026-11-29",
+   "charged": 60,
+   "drained": 70
+  }
+ ],
+ "activities": [
+  {
+   "activityName": "Evening Run",
+   "startTimeLocal": "2026-11-30 18:05:00",
+   "activityType": {
+    "typeKey": "running"
+   },
+   "duration": 2400.0,
+   "distance": 8000.0,
+   "averageHR": 140.0,
+   "maxHR": 165.0,
+   "activityTrainingLoad": 90.4,
+   "trainingEffectLabel": "TEMPO",
+   "aerobicTrainingEffect": 3.4,
+   "averageSpeed": 3.333,
+   "ownerFullName": "Someone",
+   "startLatitude": 1.0,
+   "vO2MaxValue": 52.0
+  },
+  {
+   "activityName": "Strength",
+   "startTimeLocal": "2026-11-29 07:00:00",
+   "activityType": {
+    "typeKey": "strength_training"
+   },
+   "duration": 3000.0,
+   "averageHR": 110.0,
+   "activityTrainingLoad": 30.0
+  }
+ ]
+}

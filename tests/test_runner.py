@@ -18,7 +18,7 @@ def test_prompt_sets_boundaries():
     p = build_fitness_prompt(CHANGES, "x.json")
     assert "agents/fitness/AGENT.md" in p
     assert "Do not run tools.quickcoach" in p
-    assert "Garmin and Strava are not connected yet" in p
+    assert "Garmin isn't connected" in p
     assert "Do not commit" in p
     assert "plain text" in p
 
@@ -64,3 +64,69 @@ def test_describe_error_includes_reason_fields():
 def test_describe_error_plain_exception():
     from runtime.runner import describe_error
     assert describe_error(ValueError("bad")) == "ValueError: bad"
+
+
+# ---- fitness context in the prompt -------------------------------------
+
+CTX = {
+    "today": "2026-12-05", "history_days": 7, "last_quickcoach_session": None,
+    "readiness_estimate": {"score": 41, "band": "Low", "limiter": "sleep", "calibrated": False, "typical_error": None},
+    "baselines": {"hrv": None, "rhr": None},
+    "readiness": {"date": "2026-12-05", "hrv_vs_baseline_pct": None, "flags": []},
+    "timeline": [{"date": "2026-12-04", "hrv": 42, "training": ["running 9.7km 54min load 74"]},
+                 {"date": "2026-12-05", "hrv": 40, "training": []}],
+}
+
+
+def test_prompt_includes_timeline_one_row_per_line():
+    p = build_fitness_prompt(CHANGES, "x.json", context=CTX)
+    assert '{"date": "2026-12-04", "hrv": 42, "training": ["running 9.7km 54min load 74"]}' in p
+    assert json.dumps(CTX["readiness"]) in p
+    assert "night that ended that morning" in p
+    assert "not connected" not in p
+
+
+def test_prompt_says_when_history_is_short():
+    p = build_fitness_prompt(CHANGES, "x.json", context=CTX)
+    assert "7 days of Garmin history" in p
+
+
+def test_prompt_with_garmin_error_still_uses_saved_history():
+    p = build_fitness_prompt(CHANGES, "x.json", context=CTX, garmin_error="Garmin refused the personal API key")
+    assert "Garmin couldn't be read today (Garmin refused the personal API key)" in p
+    assert '"date": "2026-12-04"' in p
+
+
+def test_prompt_with_garmin_error_and_no_history():
+    p = build_fitness_prompt(CHANGES, "x.json", garmin_error="boom")
+    assert "Garmin couldn't be read today (boom)" in p
+
+
+def test_prompt_labels_readiness_estimate_as_ours():
+    p = build_fitness_prompt(CHANGES, "x.json", context=CTX)
+    assert "Readiness estimate (ours, not Garmin's; uncalibrated guess)" in p
+    cal = dict(CTX, readiness_estimate=dict(CTX["readiness_estimate"], calibrated=True, typical_error=6.5))
+    assert "calibrated against your logged scores, typically off by 6.5" in build_fitness_prompt(CHANGES, "x.json", context=cal)
+
+
+# ---- status reply to a note -------------------------------------------------
+
+STATUS_CTX = dict(CTX, status_candidate={"label": "overreaching", "reasons": ["7-day load 1.2x the 4-week average"]})
+
+
+def test_status_prompt_has_note_candidate_and_data():
+    from runtime.runner import build_status_prompt
+    p = build_status_prompt("Felt okay considering I went out last night", STATUS_CTX)
+    assert "Felt okay considering I went out last night" in p
+    assert '"label": "overreaching"' in p
+    assert "overreaching, building, maintaining, recovering, run-down" in p
+    assert '"date": "2026-12-04"' in p
+    assert "Status: <label>" in p
+    assert "Do not update hypothesis tallies" in p
+    assert "Do not commit" in p
+
+
+def test_status_prompt_without_garmin():
+    from runtime.runner import build_status_prompt
+    p = build_status_prompt("ran", None, garmin_error="boom")
+    assert "Garmin couldn't be read today (boom)" in p

@@ -1,10 +1,10 @@
 # Baselines
 
-<!-- Agent maintains rolling averages. Daily check alerts when a metric crosses its threshold. -->
+<!-- Computed in code (tools/fitness/readiness.py), not by the agent. The thresholds below are the ones the code uses; change both together. -->
 
-| Metric | 4-wk avg | Alert if |
+| Metric | Baseline | Alert if |
 |--------|----------|----------|
-| HRV (overnight) | | < 85% of avg for 2+ days |
-| Resting HR | | > avg + 5 bpm for 2+ days |
-| Sleep duration | | < 6h for 3+ nights |
-| Weekly load | | > 130% or < 70% of avg |
+| HRV (overnight) | 28-day median | < 85% of avg for 2+ days |
+| Resting HR | 28-day median | > avg + 5 bpm for 2+ days |
+| Sleep duration | 28-day median | < 6h for 3+ nights |
+| Weekly load | 28-day total ÷ 4 | > 130% or < 70% of avg |

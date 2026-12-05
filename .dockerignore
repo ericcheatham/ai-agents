@@ -3,9 +3,10 @@
 .env
 *.token
 _to_delete/
-agents/
+agents/*/log/
 data/
 docs/
 inbox/
 tests/
 **/__pycache__
+.venv/

@@ -53,3 +53,41 @@ def format_status(snap: dict | None) -> str:
         f"Next: {nxt[0] if nxt else '—'}",
         f"Pending: {pending} · Completed: {completed}",
     ])
+
+
+MIN_PAIRS = 14  # keep in step with tools.fitness.estimate.MIN_PAIRS
+
+
+def parse_tr(args: list[str], today: str) -> tuple[str, int] | str:
+    """'/tr 46' or '/tr 2026-12-04 46' -> (date, score), or an error message."""
+    usage = "Send your Garmin Training Readiness like /tr 46 (or /tr 2026-12-04 52 for another day)."
+    if len(args) not in (1, 2):
+        return usage
+    day = today if len(args) == 1 else args[0]
+    try:
+        from datetime import date
+        if date.fromisoformat(day).isoformat() > today:
+            return "That date is in the future."
+        score = int(args[-1])
+    except ValueError:
+        return usage
+    if not 1 <= score <= 100:
+        return "Training Readiness runs from 1 to 100."
+    return day, score
+
+
+def format_tr(day: str, score: int, est: dict | None, logged: int) -> str:
+    lines = [f"Saved {score} for {day}."]
+    if est and est.get("score") is not None:
+        lines.append(f"My estimate: {est['score']} ({est['band']}, held down by {est['limiter']}), "
+                     f"off by {abs(est['score'] - score)}.")
+    if logged < MIN_PAIRS:
+        lines.append(f"{MIN_PAIRS - logged} more days of scores and I'll calibrate the estimate to you.")
+    elif est and est.get("typical_error") is not None:
+        lines.append(f"Calibrated on {logged} days, typically off by {est['typical_error']}.")
+    return "\n".join(lines)
+
+
+def logged_value(day: str, score: int, today: str, now_hhmm: str) -> dict:
+    """Readiness changes through the day, so keep the time it was read (known only for today)."""
+    return {"score": score, "at": now_hhmm if day == today else None}

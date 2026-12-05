@@ -40,7 +40,12 @@ def diff(old: dict | None, new: dict) -> dict:
                 changes.append({"type": "exercise_done", **where})
             for field in ("result", "last"):
                 if e[field] != o[field] and e[field] is not None:
-                    changes.append({"type": "logged", **where, "before": o[field], "after": e[field]})
+                    change = {"type": "logged", **where, "before": o[field], "after": e[field]}
+                    if e.get("other"):
+                        change["target"] = e["other"]
+                    if e.get("sets") or e.get("reps"):
+                        change["prescribed"] = f"{e.get('sets') or '?'} x {e.get('reps') or '?'}"
+                    changes.append(change)
 
     for pid, p in old_plans.items():
         if pid not in new_plans:

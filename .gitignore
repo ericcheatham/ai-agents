@@ -5,3 +5,5 @@ _to_delete/
 __pycache__/
 *.pyc
 .venv/
+data/garmin/raw/
+data/fitness/

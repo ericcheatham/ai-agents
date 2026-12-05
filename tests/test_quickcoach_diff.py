@@ -1,9 +1,9 @@
 from tools.quickcoach.diff import diff
 
 
-def ex(name, done=False, last=None, result=None, section="BLOCK A"):
-    return {"section": section, "name": name, "done": done, "reps": None, "sets": None,
-            "rest": None, "other": None, "result": result, "last": last}
+def ex(name, done=False, last=None, result=None, section="BLOCK A", other=None, sets=None, reps=None):
+    return {"section": section, "name": name, "done": done, "reps": reps, "sets": sets,
+            "rest": None, "other": other, "result": result, "last": last}
 
 
 def plan(title, status, exercises, completed_on=None):
@@ -65,3 +65,11 @@ def test_same_exercise_name_in_two_sections_tracked_separately():
                                          ex("plank", done=True, section="CORE")]))
     changes = diff(old, new)["changes"]
     assert changes == [{"type": "exercise_done", "plan": "C", "section": "CORE", "exercise": "plank"}]
+
+
+def test_logged_change_carries_the_coach_target_and_prescription():
+    old = snap(p1=plan("C", "pending", [ex("Incline", other="50lb+", sets="4", reps="8")]))
+    new = snap(p1=plan("C", "pending", [ex("Incline", other="50lb+", sets="4", reps="8", last="45,50,55,60")]))
+    assert diff(old, new)["changes"] == [{"type": "logged", "plan": "C", "section": "BLOCK A", "exercise": "Incline",
+                                          "before": None, "after": "45,50,55,60",
+                                          "target": "50lb+", "prescribed": "4 x 8"}]

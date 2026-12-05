@@ -3,9 +3,13 @@ name: Deploy to Fly
 on:
   push:
     branches: [main]
-    # Only infra/code changes deploy. Agent runs commit to agents/** and
-    # data/** constantly; those must NOT trigger deploys.
+    # Code, infra, and the human-owned agent files baked into the image.
+    # knowledge/ lives on the Fly volume, so editing it here doesn't deploy.
     paths:
+      - "agents/*/AGENT.md"
+      - "shared/**"
+      - "CLAUDE.md"
+      - ".dockerignore"
       - "runtime/**"
       - "tools/**"
       - "Dockerfile"
@@ -29,22 +33,14 @@ jobs:
           python-version: "3.12"
       - name: Byte-compile
         run: python -m compileall -q runtime tools
-      - name: Tests (when present)
+      - name: Tests
         run: |
-          if [ -d tests ]; then
-            pip install -r requirements.txt pytest
-            pytest -q
-          else
-            echo "No tests yet"
-          fi
+          pip install -r requirements-dev.txt
+          pytest -q
 
   deploy:
     needs: check
-    # Setup phase: deploy only when run by hand (Actions tab -> Run workflow).
-    # Drop this line once the Fly app and FLY_API_TOKEN exist.
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    environment: production
     steps:
       - uses: actions/checkout@v4
       - uses: superfly/flyctl-actions/setup-flyctl@master
