@@ -1,0 +1,11 @@
+.git
+.github
+.env
+*.token
+_to_delete/
+agents/
+data/
+docs/
+inbox/
+tests/
+**/__pycache__

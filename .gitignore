@@ -1,0 +1,6 @@
+# Secrets
+.env
+*.token
+_to_delete/
+__pycache__/
+*.pyc

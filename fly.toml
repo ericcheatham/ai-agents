@@ -1,0 +1,74 @@
+# Fly.io config. Two process groups from one image:
+#   bot    : shared-cpu-1x / 256MB, always on (~$2.19/mo)
+#   worker : shared-cpu-2x / 2GB, stopped until the bot calls it (pennies/mo)
+# Fits inside the Free plan's $5/mo usage. Set a spend alert anyway.
+
+app = "eric-ai-agents"          # change if the name is taken
+primary_region = "iad"          # Ashburn, VA
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  TZ = "America/New_York"
+  DATA_DIR = "/data"
+  # Private (Flycast) address: only reachable inside your Fly org.
+  WORKER_URL = "http://eric-ai-agents.flycast:8080"
+  WORKER_IDLE_EXIT_SECONDS = "120"
+
+[processes]
+  bot = "python -m runtime.app"
+  worker = "python -m runtime.worker"
+
+# Rolling replaces the single bot machine in place. Never run two bots:
+# two Telegram long-pollers on one token = 409 Conflict errors.
+[deploy]
+  strategy = "rolling"
+
+# ---- bot ---------------------------------------------------------------
+[[vm]]
+  processes = ["bot"]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+[mounts]
+  source = "bot_data"
+  destination = "/data"
+  processes = ["bot"]
+  initial_size = "1gb"
+
+[[restart]]
+  processes = ["bot"]
+  policy = "always"
+
+# ---- worker ------------------------------------------------------------
+[[vm]]
+  processes = ["worker"]
+  size = "shared-cpu-2x"
+  memory = "2gb"
+
+# Exits cleanly after WORKER_IDLE_EXIT_SECONDS of no work -> machine stops.
+# Only restart if it crashed.
+[[restart]]
+  processes = ["worker"]
+  policy = "on-failure"
+  retries = 2
+
+# Internal-only service. The Fly proxy auto-starts the worker when the bot
+# connects to WORKER_URL. We don't let the proxy auto-stop it mid-run; the
+# worker exits on its own when idle.
+[[services]]
+  processes = ["worker"]
+  internal_port = 8080
+  protocol = "tcp"
+  auto_start_machines = true
+  auto_stop_machines = "off"
+  min_machines_running = 0
+
+  [[services.ports]]
+    port = 8080
+
+  [services.concurrency]
+    type = "connections"
+    soft_limit = 1
+    hard_limit = 2

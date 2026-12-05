@@ -1,0 +1,51 @@
+name: Deploy to Fly
+
+on:
+  push:
+    branches: [main]
+    # Only infra/code changes deploy. Agent runs commit to agents/** and
+    # data/** constantly; those must NOT trigger deploys.
+    paths:
+      - "runtime/**"
+      - "tools/**"
+      - "Dockerfile"
+      - "docker-entrypoint.sh"
+      - "requirements.txt"
+      - "fly.toml"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Byte-compile
+        run: python -m compileall -q runtime tools
+      - name: Tests (when present)
+        run: |
+          if [ -d tests ]; then
+            pip install -r requirements.txt pytest
+            pytest -q
+          else
+            echo "No tests yet"
+          fi
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Deploy
+        run: flyctl deploy --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
