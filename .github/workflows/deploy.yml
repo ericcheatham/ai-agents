@@ -40,6 +40,9 @@ jobs:
 
   deploy:
     needs: check
+    # Setup phase: deploy only when run by hand (Actions tab -> Run workflow).
+    # Drop this line once the Fly app and FLY_API_TOKEN exist.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment: production
     steps:
