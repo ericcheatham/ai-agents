@@ -10,8 +10,9 @@ You are running one of the agents in `agents/`. The task prompt tells you which 
 4. Read the 3 most recent files in `agents/<name>/log/` for continuity.
 5. Do the job described in AGENT.md.
 6. Update `knowledge/` per the rules.
-7. Write a run log to `agents/<name>/log/YYYY-MM-DD.md` (append `-2`, `-3` if one exists).
-8. Commit with message `<name>: run YYYY-MM-DD — <one-line summary>` and push.
+7. Write a run log to `agents/<name>/log/YYYY-MM-DD.md` (append `-2`, `-3` if one exists), unless the task prompt says not to.
+
+Never commit or push. Your files persist in your workspace (locally the repo, in production a volume); Eric reviews them.
 
 ## Always
 

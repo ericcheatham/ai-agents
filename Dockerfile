@@ -35,6 +35,7 @@ COPY agents/ /app/seed/agents/
 COPY --chown=agent:agent docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
-ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/docker-entrypoint.sh"]
+# -s: Fly's init is PID 1, so tini registers as subreaper to still reap zombies.
+ENTRYPOINT ["/usr/bin/tini", "-s", "--", "/usr/local/bin/docker-entrypoint.sh"]
 # Default process; fly.toml [processes] overrides per group.
 CMD ["python", "-m", "runtime.app"]

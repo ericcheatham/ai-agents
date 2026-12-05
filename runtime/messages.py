@@ -91,3 +91,13 @@ def format_tr(day: str, score: int, est: dict | None, logged: int) -> str:
 def logged_value(day: str, score: int, today: str, now_hhmm: str) -> dict:
     """Readiness changes through the day, so keep the time it was read (known only for today)."""
     return {"score": score, "at": now_hhmm if day == today else None}
+
+
+CONFIG_NAMES = ("ANTHROPIC_API_KEY", "GARMIN_PERSONAL_API_KEY", "QUICKCOACH_URL", "TELEGRAM_BOT_TOKEN",
+                "TELEGRAM_CHAT_ID", "STRAVA_ENABLED")
+
+
+def config_summary(env) -> str:
+    present = sorted(n for n in CONFIG_NAMES if env.get(n))
+    missing = sorted(n for n in CONFIG_NAMES if not env.get(n))
+    return f"config set: {', '.join(present) or '-'}; missing: {', '.join(missing) or '-'}"

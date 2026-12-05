@@ -32,6 +32,8 @@ def _pace(speed_mps) -> str | None:
 
 def summarize(raw: dict) -> dict:
     missing = [n for n in ("daily", "sleep", "hrv", "activities") if _ok(raw, n) is None]
+    errors = {n: raw[n]["error"] if isinstance(raw.get(n), dict) and "error" in raw[n] else "empty response"
+              for n in missing}
 
     daily = {d["calendarDate"]: d for d in (_get(_ok(raw, "daily"), "data") or [])}
     sleep = {s["calendarDate"]: s for s in (_ok(raw, "sleep") or [])}
@@ -88,4 +90,5 @@ def summarize(raw: dict) -> dict:
             "load": sum(a["load"] or 0 for a in activities),
         },
         "missing": missing,
+        "errors": errors,
     }

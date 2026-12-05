@@ -9,6 +9,10 @@ from pathlib import Path
 log = logging.getLogger("runner")
 REPO = Path(__file__).resolve().parent.parent
 TOOLS = ["Read", "Glob", "Grep", "Edit", "Write"]
+# Strava only registers clients named "Claude Code", so Strava is reached through the
+# agent's own Claude Code CLI rather than our Python. Two read tools keep token cost down.
+STRAVA_MCP = {"type": "http", "url": "https://mcp.strava.com/mcp"}
+STRAVA_TOOLS = ["mcp__strava__list_activities", "mcp__strava__get_activity_performance"]
 
 def _estimate_line(est: dict | None) -> str:
     if not est or est.get("score") is None:
@@ -82,17 +86,20 @@ Status: <label>
 then 2-3 short lines on why, citing numbers from the inputs and the note."""
 
 
-def agent_options_kwargs(repo: str, model: str, budget_usd: float) -> dict:
-    return {
+def agent_options_kwargs(repo: str, model: str, budget_usd: float, strava: bool = False) -> dict:
+    kw = {
         "cwd": repo,
         "model": model,
-        "allowed_tools": TOOLS,
+        "allowed_tools": TOOLS + (STRAVA_TOOLS if strava else []),
         "disallowed_tools": ["Bash", "WebFetch", "WebSearch"],
         "permission_mode": "acceptEdits",
         "max_turns": 15,
         "max_budget_usd": budget_usd,
         "setting_sources": ["project"],
     }
+    if strava:
+        kw["mcp_servers"] = {"strava": STRAVA_MCP}
+    return kw
 
 
 def report_from_result(result) -> tuple[str | None, float]:
@@ -110,6 +117,9 @@ async def _run_agent(prompt: str) -> tuple[str | None, float]:
         repo=os.environ.get("AGENT_WORKSPACE", str(REPO)),
         model=os.environ.get("FITNESS_MODEL", "sonnet"),
         budget_usd=float(os.environ.get("FITNESS_BUDGET_USD", "0.50")),
+        # Off until the Strava sign-in exists on the volume; an unauthenticated server
+        # would only add a failed connection to every run.
+        strava=os.environ.get("STRAVA_ENABLED") == "1",
     ))
     final = None
     async for message in query(prompt=prompt, options=options):

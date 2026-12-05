@@ -130,3 +130,21 @@ def test_status_prompt_without_garmin():
     from runtime.runner import build_status_prompt
     p = build_status_prompt("ran", None, garmin_error="boom")
     assert "Garmin couldn't be read today (boom)" in p
+
+
+import pytest
+
+
+@pytest.mark.parametrize("strava, has_server", [(True, True), (False, False)])
+def test_strava_mcp_only_when_enabled(strava, has_server):
+    kw = agent_options_kwargs(repo="/repo", model="sonnet", budget_usd=0.25, strava=strava)
+    assert ("strava" in kw.get("mcp_servers", {})) is has_server
+    strava_tools = {t for t in kw["allowed_tools"] if t.startswith("mcp__strava__")}
+    assert bool(strava_tools) is has_server
+
+
+def test_strava_server_and_tools_are_pinned():
+    kw = agent_options_kwargs(repo="/repo", model="sonnet", budget_usd=0.25, strava=True)
+    assert kw["mcp_servers"]["strava"] == {"type": "http", "url": "https://mcp.strava.com/mcp"}
+    assert {t for t in kw["allowed_tools"] if t.startswith("mcp__")} == {
+        "mcp__strava__list_activities", "mcp__strava__get_activity_performance"}

@@ -52,3 +52,10 @@ def test_failed_endpoint_is_reported_not_fatal():
 def test_totals():
     t = summarize(RAW)["totals"]
     assert t == {"activities": 2, "minutes": 90, "km": 8.0, "load": 120}
+
+
+def test_errors_and_empty_responses_are_reported_separately():
+    raw = dict(RAW, sleep={"error": "Garmin GET /sleep failed (HTTP 403): blocked"}, hrv=None)
+    s = summarize(raw)
+    assert s["missing"] == ["sleep", "hrv"]
+    assert s["errors"] == {"sleep": "Garmin GET /sleep failed (HTTP 403): blocked", "hrv": "empty response"}

@@ -10,7 +10,7 @@ from telegram import Update
 from telegram.constants import ChatAction
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
-from runtime.messages import format_report, format_status, format_tr, is_allowed, logged_value, parse_tr
+from runtime.messages import config_summary, format_report, format_status, format_tr, is_allowed, logged_value, parse_tr
 from runtime.runner import describe_error, run_fitness, run_status
 from datetime import date, datetime
 
@@ -79,6 +79,9 @@ async def report(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await msg.reply_text("QuickCoach read looked incomplete. Kept the last good snapshot. Try again.")
         return
     result, snap = out
+    logged = sum(1 for p in snap["plans"].values() for e in p["exercises"] if e.get("last") or e.get("result"))
+    log.info("quickcoach: %d plans, %d changes, %d exercises with logged values",
+             len(snap["plans"]), len(result["changes"]), logged)
     plain = format_report(result, plan_count=len(snap["plans"]))
     await msg.reply_text("Got it. Analyzing…")
     await update.effective_chat.send_action(ChatAction.TYPING)
@@ -147,12 +150,18 @@ async def _fitness_context(snap: dict) -> tuple[dict | None, str | None]:
     store = load_store(path)
     key = os.environ.get("GARMIN_PERSONAL_API_KEY")
     error = None
-    if key:
+    if not key:
+        log.warning("garmin: GARMIN_PERSONAL_API_KEY not set, skipping")
+    else:
         days = 7 if len(store["days"]) >= 28 else 28
         try:
             summary = await asyncio.to_thread(read_week, key, days, data / "garmin" / "raw")
             store = merge_summary(store, summary)
             save_store(path, store)
+            log.info("garmin: fetched %d days, %d activities; history %d days",
+                     len(summary["days"]), len(summary["activities"]), len(store["days"]))
+            for name, err in summary["errors"].items():
+                log.warning("garmin: %s failed: %s", name, err)
         except Exception as e:  # the report still goes out, from saved history
             log.exception("garmin read failed")
             error = str(e)[:200]
@@ -169,6 +178,7 @@ async def _send_long(msg, text: str) -> None:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # its logs include the bot token in URLs
+    log.info(config_summary(os.environ))
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
         raise SystemExit("TELEGRAM_BOT_TOKEN isn't set. Add it to .env in the repo root.")

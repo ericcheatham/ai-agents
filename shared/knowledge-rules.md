@@ -4,7 +4,7 @@
 
 - Edit any file in your own `knowledge/` folder.
 - Create new files there when a topic doesn't fit an existing one.
-- Append to `learnings.md` when you notice a pattern, a mistake, or a preference the user expressed.
+- Add to `learnings.md` as your AGENT.md describes (the fitness agent only promotes tested hypotheses there), plus preferences the user expressed.
 - Add entries to your `proposals.md`.
 
 ## You may not
@@ -35,4 +35,4 @@ The user reviews these. Don't act on a proposal until it shows up in AGENT.md.
 
 ## Housekeeping
 
-If a knowledge file goes past ~300 lines, summarize older material into a `## Archive summary` section at the top and remove the detail. Git keeps the history.
+If a knowledge file goes past ~300 lines, summarize older material into a `## Archive summary` section at the top and remove the detail. There's no git history in production, so the summary must keep every tally and conclusion.

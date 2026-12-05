@@ -9,6 +9,7 @@ Analyzes training and recovery. It never suggests workouts; your coach's QuickCo
 | QuickCoach | headless browser reads your client page | `tools/quickcoach/` |
 | Garmin | official Personal API | `tools/garmin/` |
 | Your notes | anything you text the bot | `tools/fitness/notes.py` |
+| Strava | official Strava MCP, called by the agent itself (Strava only registers Claude Code clients); on when `STRAVA_ENABLED=1` | ~1–3k more tokens per report (estimate) |
 
 Code lines everything up by date and computes baselines (28-day medians), load (7-day vs 4-week), a readiness estimate and a status label (`tools/fitness/`). The agent gets those numbers and doesn't recompute them.
 

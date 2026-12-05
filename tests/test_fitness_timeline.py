@@ -59,7 +59,7 @@ def test_timeline_lines_up_sources_by_date_including_empty_days():
     assert rows[0]["training"] == []
     assert rows[1]["hrv"] == 55
     assert rows[1]["training"] == [
-        "running 10.4km 58min pace 5:34 hr 133 load 86 AEROBIC_BASE",
+        "running 6.5mi 58min pace 8:58/mi hr 133 load 86 AEROBIC_BASE",
         "QuickCoach: WORKOUT B 18/18",
     ]
     assert rows[2]["hrv"] is None and rows[2]["training"] == []

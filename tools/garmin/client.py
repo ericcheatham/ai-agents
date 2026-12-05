@@ -47,7 +47,8 @@ class GarminClient:
             raise GarminError(f"Garmin refused the personal API key (HTTP {status}). "
                               "It may be wrong, expired or revoked; create a new one in Garmin Connect.")
         if status != 200 or not body.strip():
-            raise GarminError(f"Garmin token request failed (HTTP {status}).")
+            snippet = " ".join(body.split())[:150].replace(self._key, "<key>")
+            raise GarminError(f"Garmin token request failed (HTTP {status}): {snippet}")
         body = body.strip()
         if body.startswith("{"):
             data = json.loads(body)
@@ -74,5 +75,5 @@ class GarminClient:
                 self._token = None  # token expired early; get a new one and retry once
                 continue
             if status >= 400:
-                raise GarminError(f"Garmin GET {path} failed (HTTP {status}).")
+                raise GarminError(f"Garmin GET {path} failed (HTTP {status}): {' '.join(body.split())[:150]}")
             return json.loads(body) if body.strip() else None

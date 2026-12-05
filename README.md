@@ -23,7 +23,7 @@ tests/      pytest
 data/       local data: snapshots, Garmin history, notes (gitignored, private)
 ```
 
-**Behavior is yours, knowledge is the agent's.** Only you edit `AGENT.md`. The agent edits `knowledge/` and, if it wants to behave differently, says so in `proposals.md`. Agents never commit; you review and commit their changes.
+**Behavior is yours, knowledge is the agent's.** Only you edit `AGENT.md`. The agent edits `knowledge/` and, if it wants to behave differently, says so in `proposals.md`. Agents never commit. Locally their edits show up in `git status`; in production they live on the Fly volume (see Deploy).
 
 ## Run locally
 

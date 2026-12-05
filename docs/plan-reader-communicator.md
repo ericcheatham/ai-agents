@@ -1,3 +1,5 @@
+> **Historical.** This was the first plan. It's out of date: there's no worker split, no MCP, and Garmin uses the Personal API. Current setup: `README.md` and `agents/fitness/README.md`.
+
 # Plan: QuickCoach reader + Telegram communicator
 
 ## Goal

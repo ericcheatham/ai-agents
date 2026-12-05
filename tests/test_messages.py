@@ -70,3 +70,11 @@ def test_status_with_snapshot():
         "Next: Stretch",
         "Pending: 2 · Completed: 1",
     ])
+
+
+def test_config_summary_names_only_never_values():
+    from runtime.messages import config_summary
+    s = config_summary({"TELEGRAM_BOT_TOKEN": "secret-123", "GARMIN_PERSONAL_API_KEY": "", "QUICKCOACH_URL": "x"})
+    assert "secret-123" not in s
+    assert s.startswith("config set: QUICKCOACH_URL, TELEGRAM_BOT_TOKEN; missing: ")
+    assert "GARMIN_PERSONAL_API_KEY" in s.split("missing: ")[1]

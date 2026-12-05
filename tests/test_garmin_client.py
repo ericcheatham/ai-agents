@@ -68,3 +68,24 @@ def test_other_http_error_raises():
 def test_empty_body_is_none():
     fake = FakeGarmin((200, "t"), (204, ""))
     assert GarminClient("KEY", send=fake).get_json("/a") is None
+
+
+def test_get_error_includes_start_of_body():
+    from tools.garmin.client import GarminClient, GarminError
+    calls = iter([(200, '{"access_token": "t"}'), (403, "<html>Access denied by WAF " + "x" * 500)])
+    c = GarminClient("key", send=lambda m, u, h: next(calls))
+    try:
+        c.get_json("/sleep")
+        raise AssertionError("expected GarminError")
+    except GarminError as e:
+        assert "HTTP 403" in str(e) and "Access denied by WAF" in str(e) and len(str(e)) < 250
+
+
+def test_token_error_includes_start_of_body_but_not_the_key():
+    from tools.garmin.client import GarminClient, GarminError
+    c = GarminClient("SECRETKEY", send=lambda m, u, h: (500, '{"message": "Internal error", "ref": "abc"}'))
+    try:
+        c.get_json("/sleep")
+        raise AssertionError("expected GarminError")
+    except GarminError as e:
+        assert "HTTP 500" in str(e) and "Internal error" in str(e) and "SECRETKEY" not in str(e)

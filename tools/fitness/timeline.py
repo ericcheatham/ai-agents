@@ -31,13 +31,22 @@ def qc_sessions(snapshot: dict) -> list[dict]:
     return out
 
 
+KM_PER_MI = 1.609344
+
+
+def _per_mile(pace_min_km: str) -> str:
+    m, sec = pace_min_km.split(":")
+    total = round((int(m) * 60 + int(sec)) * KM_PER_MI)
+    return f"{total // 60}:{total % 60:02d}"
+
+
 def _activity_line(a: dict) -> str:
     parts = [a.get("type") or "activity"]
     if a.get("km"):
-        parts.append(f"{a['km']}km")
+        parts.append(f"{a['km'] / KM_PER_MI:.1f}mi")
     parts.append(f"{a.get('min')}min")
     if a.get("pace_min_km"):
-        parts.append(f"pace {a['pace_min_km']}")
+        parts.append(f"pace {_per_mile(a['pace_min_km'])}/mi")
     if a.get("avg_hr"):
         parts.append(f"hr {a['avg_hr']}")
     if a.get("load") is not None:

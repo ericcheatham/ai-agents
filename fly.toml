@@ -11,6 +11,9 @@ primary_region = "iad"
   TZ = "America/New_York"
   DATA_DIR = "/data"
   AGENT_WORKSPACE = "/data/workspace"
+  # Claude Code keeps its MCP sign-ins here; HOME is not on the volume, so without
+  # this the Strava login would be lost on every deploy.
+  CLAUDE_CONFIG_DIR = "/data/claude"
 
 [processes]
   bot = "python -m runtime.app"
