@@ -1,0 +1,1999 @@
+{
+ "taken_at": "2026-12-05T15:21:34",
+ "plans": {
+  "zymBjWxuSenm8PFvj": {
+   "title": "Stretch Session 1x a week",
+   "completed_on": null,
+   "sections": [],
+   "exercises": [
+    {
+     "section": null,
+     "name": "Follow Along Stretching session",
+     "done": false,
+     "reps": "19 min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": null,
+     "name": "Stretch Series #1",
+     "done": false,
+     "reps": "90s of each",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": null,
+     "name": "Stress and Stretch Session",
+     "done": false,
+     "reps": "25min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "next"
+  },
+  "2f09d39ea12407b6e": {
+   "title": "Tools for Self Care",
+   "completed_on": null,
+   "sections": [],
+   "exercises": [
+    {
+     "section": null,
+     "name": "Lacrosse Ball For Your Shoulders",
+     "done": false,
+     "reps": null,
+     "sets": null,
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": null,
+     "name": "Foam Rolling",
+     "done": false,
+     "reps": null,
+     "sets": null,
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": null,
+     "name": "Banded Shoulder Stretch",
+     "done": false,
+     "reps": null,
+     "sets": null,
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "pending"
+  },
+  "10ea49631ede62088": {
+   "title": "ARMS / CORE",
+   "completed_on": null,
+   "sections": [
+    {
+     "name": "Superset",
+     "done": 0,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 0,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 0,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 0,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 0,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 0,
+     "total": 2
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Superset",
+     "name": "Overhead DB Tricep Extension",
+     "done": false,
+     "reps": "10",
+     "sets": "4",
+     "rest": null,
+     "other": "HEAVY",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "sit up",
+     "done": false,
+     "reps": "20",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Double Lying DB Tricep Extension",
+     "done": false,
+     "reps": "12",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Leg Raises",
+     "done": false,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Bench Dip",
+     "done": false,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Russian Twist",
+     "done": false,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": "left + right =1 rep",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "DB Hammer Curl",
+     "done": false,
+     "reps": "10",
+     "sets": "4",
+     "rest": null,
+     "other": "HEAVY",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "plank",
+     "done": false,
+     "reps": "45s",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "DB INCLINE CURLS",
+     "done": false,
+     "reps": "12",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Side Plank",
+     "done": false,
+     "reps": "45s/side",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "DB Concentration Curl",
+     "done": false,
+     "reps": "12/side",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Ironman Hold",
+     "done": false,
+     "reps": "45s",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "pending"
+  },
+  "47aeb6b7d4e4bce2d": {
+   "title": "WORKOUT C (TOTAL BODY)",
+   "completed_on": null,
+   "sections": [
+    {
+     "name": "WARM UP",
+     "done": 4,
+     "total": 7
+    },
+    {
+     "name": "BLOCK A",
+     "done": 0,
+     "total": 1
+    },
+    {
+     "name": "BLOCK B",
+     "done": 0,
+     "total": 3
+    },
+    {
+     "name": "BLOCK C",
+     "done": 0,
+     "total": 3
+    },
+    {
+     "name": "STRETCH",
+     "done": 0,
+     "total": 2
+    }
+   ],
+   "exercises": [
+    {
+     "section": "WARM UP",
+     "name": "Chest Supported Y",
+     "done": true,
+     "reps": null,
+     "sets": null,
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Chest Supported T",
+     "done": true,
+     "reps": null,
+     "sets": null,
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Chest Supported W",
+     "done": true,
+     "reps": null,
+     "sets": null,
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Good Morning",
+     "done": true,
+     "reps": null,
+     "sets": null,
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Bootstrapper",
+     "done": false,
+     "reps": "10",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Single Leg DB RDL",
+     "done": false,
+     "reps": "10/side",
+     "sets": "2",
+     "rest": null,
+     "other": "bodyweight",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Deadbug",
+     "done": false,
+     "reps": "60s",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK A",
+     "name": "C2 Rower",
+     "done": false,
+     "reps": "500M",
+     "sets": "5",
+     "rest": "2min",
+     "other": "1:50/500M PACE",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "Pull Up",
+     "done": false,
+     "reps": "10",
+     "sets": "5",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "sit up",
+     "done": false,
+     "reps": "20",
+     "sets": "5",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "DB step",
+     "done": false,
+     "reps": "10/side",
+     "sets": "5",
+     "rest": null,
+     "other": "35lb+",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "DB Incline Bench Press",
+     "done": false,
+     "reps": "12",
+     "sets": "4",
+     "rest": null,
+     "other": "50lb+",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "plank",
+     "done": false,
+     "reps": "30s",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "DB sumo deadlift",
+     "done": false,
+     "reps": "10",
+     "sets": "4",
+     "rest": null,
+     "other": "50lb (100lb total)",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Foam Rolling",
+     "done": false,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": "focus quads",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Lacrosse Ball For Your Hamstrings",
+     "done": false,
+     "reps": "2min/side",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "pending"
+  },
+  "603524b651757ed21": {
+   "title": "WORKOUT D (TOTAL BODY)",
+   "completed_on": null,
+   "sections": [
+    {
+     "name": "Warm up",
+     "done": 0,
+     "total": 9
+    },
+    {
+     "name": "BLOCK A",
+     "done": 0,
+     "total": 2
+    },
+    {
+     "name": "BLOCK B",
+     "done": 0,
+     "total": 3
+    },
+    {
+     "name": "BLOCK C",
+     "done": 0,
+     "total": 3
+    },
+    {
+     "name": "STRETCH",
+     "done": 0,
+     "total": 3
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Warm up",
+     "name": "Prone Y Raise",
+     "done": false,
+     "reps": "30s",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Prone T Raise",
+     "done": false,
+     "reps": "30s",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Prone Elbow Lift",
+     "done": false,
+     "reps": "30s",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "sit up",
+     "done": false,
+     "reps": "15",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Deadbug",
+     "done": false,
+     "reps": "45s",
+     "sets": "2",
+     "rest": null,
+     "other": "brace midsection",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Walk Out",
+     "done": false,
+     "reps": "45",
+     "sets": "2",
+     "rest": null,
+     "other": "squeeze glutes at top",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Bootstrapper",
+     "done": false,
+     "reps": "60s",
+     "sets": "2",
+     "rest": null,
+     "other": "keep weight in your heels",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Lateral Band Walk",
+     "done": false,
+     "reps": "60s",
+     "sets": "2",
+     "rest": null,
+     "other": "athletic position.",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Heel Tap",
+     "done": false,
+     "reps": "5/side",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK A",
+     "name": "KettleBell Swing",
+     "done": false,
+     "reps": "15",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK A",
+     "name": "V sit up",
+     "done": false,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "DB Renegade Row",
+     "done": false,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": "40lb+",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "Flutter Kicks",
+     "done": false,
+     "reps": "30s",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "Walking Lunges",
+     "done": false,
+     "reps": "10/side",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "DB Floor Press",
+     "done": false,
+     "reps": "12",
+     "sets": "3",
+     "rest": null,
+     "other": "55lb 2s up, 2s down. brace core",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "Reverse Snow Angel",
+     "done": false,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "staggered stance DB RDL",
+     "done": false,
+     "reps": "10/side",
+     "sets": "3",
+     "rest": null,
+     "other": "40lb+",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Foam Rolling",
+     "done": false,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Lacrosse Ball For Your Glutes",
+     "done": false,
+     "reps": "2min/side",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Pigeon Stretch",
+     "done": false,
+     "reps": "90/sde",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "pending"
+  },
+  "011a0435d1164cce7": {
+   "title": "WORKOUT E (TOTAL BODY)",
+   "completed_on": null,
+   "sections": [
+    {
+     "name": "WARM UP",
+     "done": 0,
+     "total": 8
+    },
+    {
+     "name": "INTERVALS",
+     "done": 0,
+     "total": 5
+    },
+    {
+     "name": "STRETCH",
+     "done": 0,
+     "total": 4
+    }
+   ],
+   "exercises": [
+    {
+     "section": "WARM UP",
+     "name": "Lateral Band Walk",
+     "done": false,
+     "reps": "60s",
+     "sets": "1",
+     "rest": null,
+     "other": "2 steps left 2 step right",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Bootstrapper",
+     "done": false,
+     "reps": "60s",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Walk Out",
+     "done": false,
+     "reps": "60s",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Shoulder Tap",
+     "done": false,
+     "reps": "60s",
+     "sets": "1",
+     "rest": null,
+     "other": "slow. hold for 1s count.",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "Reverse Snow Angels",
+     "done": false,
+     "reps": "60s",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "PRONE SCORPION",
+     "done": false,
+     "reps": "60s",
+     "sets": "1",
+     "rest": null,
+     "other": "alternating legs",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "UP AND OVER",
+     "done": false,
+     "reps": "30s/side",
+     "sets": "1",
+     "rest": null,
+     "other": "switch sides at 30s",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "WARM UP",
+     "name": "sit up",
+     "done": false,
+     "reps": "60s",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "INTERVALS",
+     "name": "ASSAULT Bike",
+     "done": false,
+     "reps": "60s WORK",
+     "sets": "3",
+     "rest": "30s",
+     "other": "MAX CAL",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "INTERVALS",
+     "name": "Burpee",
+     "done": false,
+     "reps": "60s WORK",
+     "sets": "3",
+     "rest": "30s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "INTERVALS",
+     "name": "ASSAULT Bike",
+     "done": false,
+     "reps": "60s WORK",
+     "sets": "3",
+     "rest": "30s",
+     "other": "MAX CAL",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "INTERVALS",
+     "name": "Squat Jump",
+     "done": false,
+     "reps": "60s WORK",
+     "sets": "3",
+     "rest": "30s",
+     "other": "Form over reps",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "INTERVALS",
+     "name": "PLANK JACK",
+     "done": false,
+     "reps": "60s WORK",
+     "sets": "3",
+     "rest": "30s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Foam Rolling",
+     "done": false,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": "focus on LOWER BACK",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Lacrosse Ball For Your Shoulders",
+     "done": false,
+     "reps": "1min/side",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "pigeon Stretch",
+     "done": false,
+     "reps": "90s/side",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": "Untracked"
+    },
+    {
+     "section": "STRETCH",
+     "name": "Hamstring/lower back stretch",
+     "done": false,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "pending"
+  },
+  "62fad5f61bc674a98": {
+   "title": "WORKOUT B (TOTAL BODY)",
+   "completed_on": "November 21st 2026 8:28 pm",
+   "sections": [
+    {
+     "name": "Warm up",
+     "done": 7,
+     "total": 7
+    },
+    {
+     "name": "BLOCK A",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "BLOCK B",
+     "done": 3,
+     "total": 3
+    },
+    {
+     "name": "BLOCK C",
+     "done": 3,
+     "total": 3
+    },
+    {
+     "name": "STRETCH",
+     "done": 3,
+     "total": 3
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Warm up",
+     "name": "Band Pull Apart (Supinated)",
+     "done": true,
+     "reps": "15",
+     "sets": "2",
+     "rest": null,
+     "other": "brace midsection",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Banded Y (up and out)",
+     "done": true,
+     "reps": "15",
+     "sets": "2",
+     "rest": null,
+     "other": "brace midsection",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Banded Shoulder Press",
+     "done": true,
+     "reps": "15",
+     "sets": "2",
+     "rest": null,
+     "other": "brace midsection",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "sit up",
+     "done": true,
+     "reps": "20",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "plank",
+     "done": true,
+     "reps": "45s",
+     "sets": "2",
+     "rest": null,
+     "other": "brace midsection",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Frog Pump",
+     "done": true,
+     "reps": "20",
+     "sets": "2",
+     "rest": null,
+     "other": "squeeze glutes at top",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Side Glute Bridge",
+     "done": true,
+     "reps": "15/side",
+     "sets": "2",
+     "rest": null,
+     "other": "athletic position.",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK A",
+     "name": "Dumbbell Ski Swing",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": "20lb",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK A",
+     "name": "Power Tuck",
+     "done": true,
+     "reps": "15",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "DB Bent Over Row (11-1 o'clock)",
+     "done": true,
+     "reps": "12",
+     "sets": "3",
+     "rest": null,
+     "other": "55lb+ 2s down 2s up",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "opposite toe touch",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "Alternating Reverse Lunge",
+     "done": true,
+     "reps": "30",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "Dumbbell Shoulder Press",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": "35lb+",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "Side Plank",
+     "done": true,
+     "reps": "45s/side",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "DB SIngle Leg RDL",
+     "done": true,
+     "reps": "10/side",
+     "sets": "3",
+     "rest": null,
+     "other": "20-35lb",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Foam Rolling",
+     "done": true,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": "focus on quads",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Lacrosse Ball For Your Shoulders",
+     "done": true,
+     "reps": "60s/each",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Squat Stretch",
+     "done": true,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "completed"
+  },
+  "33c39492b2a3400f1": {
+   "title": "WORKOUT A (TOTAL BODY)",
+   "completed_on": "November 19th 2026 11:05 pm",
+   "sections": [
+    {
+     "name": "Warm up",
+     "done": 8,
+     "total": 8
+    },
+    {
+     "name": "BLOCK A",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "BLOCK B",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "BLOCK C",
+     "done": 3,
+     "total": 3
+    },
+    {
+     "name": "CORE",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "STRETCH",
+     "done": 2,
+     "total": 2
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Warm up",
+     "name": "Scap Push up",
+     "done": true,
+     "reps": "45s",
+     "sets": "2",
+     "rest": null,
+     "other": "GO SLOW",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Reverse Snow Angels",
+     "done": true,
+     "reps": "45s",
+     "sets": "2",
+     "rest": null,
+     "other": "chest off the ground. go slow",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Side Plank",
+     "done": true,
+     "reps": "45s/side",
+     "sets": "2",
+     "rest": null,
+     "other": "elbow directly underneath he shoulder",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "sit up",
+     "done": true,
+     "reps": "20",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Leg Raises",
+     "done": true,
+     "reps": "20",
+     "sets": "2",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "plank",
+     "done": true,
+     "reps": "60s",
+     "sets": "2",
+     "rest": null,
+     "other": "brace midsection",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Glute Bridge",
+     "done": true,
+     "reps": "15",
+     "sets": "2",
+     "rest": null,
+     "other": "squeeze glutes at top",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Warm up",
+     "name": "Lateral Band Walk",
+     "done": true,
+     "reps": "60s",
+     "sets": "2",
+     "rest": null,
+     "other": "athletic position.",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK A",
+     "name": "Touch Jumps",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK A",
+     "name": "knee hugs",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "Split Stance DB row (neutral)",
+     "done": true,
+     "reps": "15/side",
+     "sets": "3",
+     "rest": null,
+     "other": "55lb 2s down 2up",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK B",
+     "name": "DB Goblet Squat (vertical)",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": "40lb+",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "DB Bench Press",
+     "done": true,
+     "reps": "500M",
+     "sets": "3",
+     "rest": null,
+     "other": "50lb",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "DB Rear Delt fly",
+     "done": true,
+     "reps": "15",
+     "sets": "3",
+     "rest": null,
+     "other": "15lb",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "BLOCK C",
+     "name": "DB Deadlift",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": "35lb",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "CORE",
+     "name": "Contra-Lateral Deadbug",
+     "done": true,
+     "reps": "60s",
+     "sets": "3",
+     "rest": null,
+     "other": "focus on quads",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "CORE",
+     "name": "V sit up",
+     "done": true,
+     "reps": "15",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Foam Rolling",
+     "done": true,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": "focus on quads",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "STRETCH",
+     "name": "Hamstring/lower back stretch",
+     "done": true,
+     "reps": "3min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "completed"
+  },
+  "8e095fb6b1f5c7918": {
+   "title": "CORE / ARMS / SHOULDERS",
+   "completed_on": "November 17th 2026 8:59 pm",
+   "sections": [
+    {
+     "name": "Superset",
+     "done": 3,
+     "total": 3
+    },
+    {
+     "name": "Superset",
+     "done": 3,
+     "total": 3
+    },
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 3,
+     "total": 3
+    },
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 3,
+     "total": 3
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Superset",
+     "name": "V sit up",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Neutral DB Shoulder Press",
+     "done": true,
+     "reps": "12",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "DB Hammer Curl",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Walk Out",
+     "done": true,
+     "reps": "5",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Shoulder taps",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Banded Shoulder Press",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Barbell Shoulder Press",
+     "done": true,
+     "reps": "6",
+     "sets": "5",
+     "rest": "60s",
+     "other": "build i weight",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Barbell Curl",
+     "done": true,
+     "reps": "12",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Db Lateral Raise",
+     "done": true,
+     "reps": "20",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Overhead DB Tricep Extension",
+     "done": true,
+     "reps": "15",
+     "sets": "4",
+     "rest": "2min",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "LYING DUMBBELL SKULL CRUSHERS",
+     "done": true,
+     "reps": "10",
+     "sets": "5",
+     "rest": "60s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Reverse Snow Angels",
+     "done": true,
+     "reps": "15",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "opposite toe touch",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Banded Tricep Extension",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "completed"
+  },
+  "674a991d32dca48e9": {
+   "title": "PUSH",
+   "completed_on": "November 14th 2026 8:07 am",
+   "sections": [
+    {
+     "name": "Superset",
+     "done": 3,
+     "total": 3
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Superset",
+     "name": "Prone T Raise",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Prone Y Raise",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Prone Elbow Lift",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "L-Sit DB Shoulder Press",
+     "done": true,
+     "reps": "10",
+     "sets": "5",
+     "rest": null,
+     "other": "Build in weight",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Reverse Snow Angels",
+     "done": true,
+     "reps": "12",
+     "sets": "5",
+     "rest": "90s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Neutral DB Bench Press",
+     "done": true,
+     "reps": "12",
+     "sets": "4",
+     "rest": "90s",
+     "other": "Moderate to heavy",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Banded Tricep Extension",
+     "done": true,
+     "reps": "20",
+     "sets": "5",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Deficit Push up",
+     "done": true,
+     "reps": "10",
+     "sets": "5",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "DB Chest Fly",
+     "done": true,
+     "reps": "12",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Seated DB Overhead Tricep Extension",
+     "done": true,
+     "reps": "10",
+     "sets": "4",
+     "rest": "90s",
+     "other": "2s down 2s up",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "V sit up",
+     "done": true,
+     "reps": "15",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "PLANK JACK",
+     "done": true,
+     "reps": "30s",
+     "sets": "4",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "completed"
+  },
+  "ee2346fd5a067f2d1": {
+   "title": "PULL",
+   "completed_on": "November 10th 2026 8:26 am",
+   "sections": [
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Superset",
+     "name": "BB bent over row",
+     "done": true,
+     "reps": "6",
+     "sets": "5",
+     "rest": "60s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Split Stance DB row (neutral)",
+     "done": true,
+     "reps": "10",
+     "sets": "4",
+     "rest": "60s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Pronated Bodyweight Row",
+     "done": true,
+     "reps": "10",
+     "sets": "4",
+     "rest": "60s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Lat Pull Down",
+     "done": true,
+     "reps": "10",
+     "sets": "4",
+     "rest": "60s",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "DB Concentration Curl",
+     "done": true,
+     "reps": "12/side",
+     "sets": "4",
+     "rest": "60s",
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "completed"
+  },
+  "2e44f013db8cb688c": {
+   "title": "LEGS",
+   "completed_on": "October 21st 2026 8:49 pm",
+   "sections": [
+    {
+     "name": "Superset",
+     "done": 1,
+     "total": 1
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    },
+    {
+     "name": "Superset",
+     "done": 2,
+     "total": 2
+    }
+   ],
+   "exercises": [
+    {
+     "section": "Superset",
+     "name": "Barbell back squat",
+     "done": true,
+     "reps": "8",
+     "sets": "8",
+     "rest": "2min",
+     "other": "Use the first few sets as warm up before getting into it",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Front Rack DB Walking Lunges",
+     "done": true,
+     "reps": "20",
+     "sets": "4",
+     "rest": null,
+     "other": "20-35lb",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Heel Tap",
+     "done": true,
+     "reps": "10",
+     "sets": "4",
+     "rest": "1min",
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Ab Wheel Rollout",
+     "done": true,
+     "reps": "10",
+     "sets": "5",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Russian Twist",
+     "done": true,
+     "reps": "50",
+     "sets": "5",
+     "rest": "2min",
+     "other": "50 touches",
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Bodyweight Step up",
+     "done": true,
+     "reps": "10",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Alternating lateral lunge",
+     "done": true,
+     "reps": "20",
+     "sets": "3",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "Foam Rolling",
+     "done": true,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    },
+    {
+     "section": "Superset",
+     "name": "seated straddle",
+     "done": true,
+     "reps": "2min",
+     "sets": "1",
+     "rest": null,
+     "other": null,
+     "result": null,
+     "last": null
+    }
+   ],
+   "status": "completed"
+  }
+ }
+}

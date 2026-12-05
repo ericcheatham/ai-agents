@@ -37,3 +37,12 @@ Point any Claude session (a scheduled task, Claude Code, or the Agent SDK) at th
 ## Adding an agent
 
 Copy `agents/job-hunt/`, rewrite `AGENT.md`, and clear out `knowledge/` and `log/`.
+
+## Run locally
+
+```
+source .venv/bin/activate
+python -m runtime.app        # the bot: stays running, answers /status and /report in Telegram
+python -m tools.quickcoach   # one-off: read QuickCoach, print changes as JSON, exit
+pytest -q                    # tests
+```

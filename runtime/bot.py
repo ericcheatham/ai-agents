@@ -10,11 +10,12 @@ from telegram.constants import ChatAction
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
 from runtime.messages import format_report, format_status, is_allowed
+from runtime.runner import describe_error, run_fitness
 from tools.quickcoach.run import run as quickcoach_run
 from tools.quickcoach.snapshot import latest_snapshot
 
 log = logging.getLogger("bot")
-HELP = "Fitness bot\n/status: last QuickCoach read\n/report: read QuickCoach now and show changes"
+HELP = "Fitness bot\n/status: last QuickCoach read\n/report: read QuickCoach and analyze what changed"
 
 
 def _chat_id() -> str | None:
@@ -68,7 +69,25 @@ async def report(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await msg.reply_text("QuickCoach read looked incomplete. Kept the last good snapshot. Try again.")
         return
     result, snap = out
-    await msg.reply_text(format_report(result, plan_count=len(snap["plans"])))
+    plain = format_report(result, plan_count=len(snap["plans"]))
+    await msg.reply_text("Got it. Analyzing…")
+    await update.effective_chat.send_action(ChatAction.TYPING)
+    snapshot_path = str(sorted(_data_dir().glob("*.json"))[-1])
+    try:
+        text, cost = await run_fitness(result, snapshot_path)
+    except Exception as e:
+        log.exception("fitness agent failed")
+        text, cost = None, 0.0
+        plain += f"\n\n(Analysis failed: {describe_error(e)})"
+    if text is None:
+        await _send_long(msg, plain if "Analysis failed" in plain else plain + "\n\n(Analysis unavailable.)")
+        return
+    await _send_long(msg, f"{text}\n\n— ${cost:.3f}")
+
+
+async def _send_long(msg, text: str) -> None:
+    for i in range(0, len(text), 4000):  # Telegram caps messages at 4096 chars
+        await msg.reply_text(text[i:i + 4000])
 
 
 def main() -> None:

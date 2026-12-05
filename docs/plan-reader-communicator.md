@@ -121,6 +121,11 @@ Dockerfile        # FROM mcr.microsoft.com/playwright/python
 4. **Runner:** `/report` runs the fitness agent end to end on QuickCoach data only.
 5. **Scheduler and git:** scheduled runs that commit and push.
 6. **Deploy:** Fly.io, with the bot machine always on and the worker machine started per run (see open question 2).
+   - **Claude API auth on Fly: Workload Identity Federation, not a key.** Locally, use `ANTHROPIC_API_KEY` in `.env`.
+     1. In the Console, use Workload identity → Connect workload: register issuer `oidc.fly.io/<org>`, create a service account, and add a rule matching `sub` = `<org>:eric-ai-agents:*` and `aud` = `https://api.anthropic.com`.
+     2. Set these on Fly (identifiers, not secrets): `ANTHROPIC_FEDERATION_RULE_ID`, `ANTHROPIC_ORGANIZATION_ID`, `ANTHROPIC_SERVICE_ACCOUNT_ID`, `ANTHROPIC_IDENTITY_TOKEN_FILE=/tmp/anthropic-oidc`.
+     3. Before each agent run, the worker writes a fresh token from `POST /v1/tokens/oidc` on `/.fly/api` (with `aud=https://api.anthropic.com`) to that file.
+     4. Never set `ANTHROPIC_API_KEY` on Fly. It takes precedence over federation.
 7. **Add Garmin and Strava** (after open question 1 is settled).
 8. **Job-hunt agent** on the same runtime.
 
