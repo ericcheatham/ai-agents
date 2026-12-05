@@ -110,6 +110,18 @@ def report_from_result(result) -> tuple[str | None, float]:
     return result.result.strip(), cost
 
 
+def tool_calls(message) -> list[str]:
+    return [b.name for b in getattr(message, "content", None) or [] if hasattr(b, "name") and hasattr(b, "input")]
+
+
+def mcp_status(message) -> list[str]:
+    # The init message is the only place a failed or unauthenticated MCP server shows up;
+    # the agent otherwise just runs without its tools.
+    if getattr(message, "subtype", None) != "init":
+        return []
+    return [f"{s.get('name')}={s.get('status')}" for s in (getattr(message, "data", None) or {}).get("mcp_servers", [])]
+
+
 async def _run_agent(prompt: str) -> tuple[str | None, float]:
     from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
 
@@ -122,9 +134,14 @@ async def _run_agent(prompt: str) -> tuple[str | None, float]:
         strava=os.environ.get("STRAVA_ENABLED") == "1",
     ))
     final = None
+    tools: list[str] = []
     async for message in query(prompt=prompt, options=options):
         if isinstance(message, ResultMessage):
             final = message
+        if servers := mcp_status(message):
+            log.info("mcp: %s", ", ".join(servers))
+        tools += tool_calls(message)
+    log.info("agent tools: %s", ", ".join(tools) or "-")
     if final is None:
         return None, 0.0
     text, cost = report_from_result(final)

@@ -148,3 +148,21 @@ def test_strava_server_and_tools_are_pinned():
     assert kw["mcp_servers"]["strava"] == {"type": "http", "url": "https://mcp.strava.com/mcp"}
     assert {t for t in kw["allowed_tools"] if t.startswith("mcp__")} == {
         "mcp__strava__list_activities", "mcp__strava__get_activity_performance"}
+
+
+def test_tool_calls_lists_tool_use_names():
+    from runtime.runner import tool_calls
+    msg = SimpleNamespace(content=[SimpleNamespace(text="hi"),
+                                   SimpleNamespace(name="mcp__strava__list_activities", input={})])
+    assert tool_calls(msg) == ["mcp__strava__list_activities"]
+
+
+@pytest.mark.parametrize("msg, expected", [
+    (SimpleNamespace(subtype="init", data={"mcp_servers": [{"name": "strava", "status": "connected"}]}),
+     ["strava=connected"]),
+    (SimpleNamespace(subtype="init", data={}), []),
+    (SimpleNamespace(subtype="other", data={"mcp_servers": [{"name": "strava", "status": "failed"}]}), []),
+])
+def test_mcp_status_reads_init_message(msg, expected):
+    from runtime.runner import mcp_status
+    assert mcp_status(msg) == expected
