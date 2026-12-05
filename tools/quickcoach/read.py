@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 
 OPEN_PLAN = re.compile(r"^Open plan: ")
 PLAN_LOADED = re.compile(r"^(Back to home|Skip plan)$")
+EXERCISE_LOADED = re.compile(r"^(Last:|Result:)")
 
 
 async def _click(page: "Page", name: str) -> None:
@@ -48,6 +49,12 @@ async def read_raw(url: str) -> dict:
                 await _click(page, label)
                 await page.wait_for_url("**/plan/**")
                 await page.get_by_text(PLAN_LOADED).first.wait_for(timeout=15_000)
+                # The shell renders before the data arrives (title shows "Plan", no
+                # exercises). Wait for real exercise content.
+                try:
+                    await page.get_by_text(EXERCISE_LOADED).first.wait_for(timeout=15_000)
+                except Exception:
+                    pass  # plan may genuinely have no exercises; looks_broken() decides
                 plan_id = page.url.rstrip("/").rsplit("/", 1)[-1]
                 plans[plan_id] = await page.locator("body").inner_text()
         finally:

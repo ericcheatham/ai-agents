@@ -41,3 +41,35 @@ def test_save_and_load_latest(tmp_path):
     assert sorted(p.name for p in tmp_path.iterdir()) == [
         "2026-12-01T0800.json", "2026-12-05T0800.json"]
     json.loads((tmp_path / "2026-12-05T0800.json").read_text())
+
+
+# ---- health check -------------------------------------------------------
+from tools.quickcoach.snapshot import looks_broken
+
+
+def _snap(counts):
+    return {"taken_at": "t", "plans": {
+        str(i): {"title": f"P{i}", "exercises": [{}] * n} for i, n in enumerate(counts)}}
+
+
+def test_healthy_snapshot():
+    assert not looks_broken(_snap([3, 16, 5]))
+
+
+def test_one_empty_plan_is_ok():
+    assert not looks_broken(_snap([3, 0, 5]))
+
+
+def test_no_plans_is_broken():
+    assert looks_broken(_snap([]))
+
+
+def test_mostly_empty_is_broken():
+    # what the first live run produced: 1 good plan, 11 still loading
+    assert looks_broken(_snap([3] + [0] * 11))
+
+
+def test_placeholder_title_is_broken():
+    snap = _snap([3, 4])
+    snap["plans"]["1"]["title"] = "Plan"
+    assert looks_broken(snap)

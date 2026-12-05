@@ -37,3 +37,14 @@ def save_snapshot(directory: Path, snap: dict) -> Path:
 def latest_snapshot(directory: Path) -> dict | None:
     files = sorted(Path(directory).glob("*.json"))
     return json.loads(files[-1].read_text()) if files else None
+
+
+def looks_broken(snap: dict) -> bool:
+    """True if the read probably caught pages mid-load or the site changed."""
+    plans = list(snap["plans"].values())
+    if not plans:
+        return True
+    if any(p["title"] == "Plan" for p in plans):  # QuickCoach's loading placeholder
+        return True
+    empty = sum(1 for p in plans if not p["exercises"])
+    return empty > len(plans) / 2
