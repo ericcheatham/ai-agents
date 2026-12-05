@@ -43,14 +43,24 @@ Timeline, one row per day (training: Garmin activities and completed QuickCoach 
 {timeline}"""
 
 
+def _strava_line(context: dict | None) -> str:
+    # "When present" in AGENT.md read as optional and the agent never called Strava,
+    # so the call is asked for here with the dates filled in.
+    rows = (context or {}).get("timeline") or []
+    if not rows:
+        return ""
+    return (f"\n\nStrava: call mcp__strava__list_activities once for {rows[0]['date']} to {rows[-1]['date']} "
+            "before writing. Apply the Strava rules in AGENT.md to what it returns.")
+
+
 def build_fitness_prompt(changes: dict, snapshot_path: str, context: dict | None = None,
-                         garmin_error: str | None = None) -> str:
+                         garmin_error: str | None = None, strava: bool = False) -> str:
     if changes["baseline"]:
         focus = ("This is the first read, so there are no changes yet. Give a short overview instead: "
                  "what's completed recently, what's pending, and the logged numbers worth watching.")
     else:
         focus = "Analyze these changes since the last read."
-    sources = _body_section(context, garmin_error)
+    sources = _body_section(context, garmin_error) + (_strava_line(context) if strava else "")
     return f"""Run the fitness agent. Follow agents/fitness/AGENT.md, shared/knowledge-rules.md, and the knowledge files in agents/fitness/knowledge/.
 
 QuickCoach has already been read for you. Do not run tools.quickcoach. {focus}
@@ -93,7 +103,7 @@ def agent_options_kwargs(repo: str, model: str, budget_usd: float, strava: bool 
         "allowed_tools": TOOLS + (STRAVA_TOOLS if strava else []),
         "disallowed_tools": ["Bash", "WebFetch", "WebSearch"],
         "permission_mode": "acceptEdits",
-        "max_turns": 15,
+        "max_turns": 20,
         "max_budget_usd": budget_usd,
         "setting_sources": ["project"],
     }
@@ -122,6 +132,12 @@ def mcp_status(message) -> list[str]:
     return [f"{s.get('name')}={s.get('status')}" for s in (getattr(message, "data", None) or {}).get("mcp_servers", [])]
 
 
+def strava_enabled() -> bool:
+    # Off until the Strava sign-in exists on the volume; an unauthenticated server
+    # would only add a failed connection to every run.
+    return os.environ.get("STRAVA_ENABLED") == "1"
+
+
 async def _run_agent(prompt: str) -> tuple[str | None, float]:
     from claude_agent_sdk import ClaudeAgentOptions, ResultMessage, query
 
@@ -129,9 +145,7 @@ async def _run_agent(prompt: str) -> tuple[str | None, float]:
         repo=os.environ.get("AGENT_WORKSPACE", str(REPO)),
         model=os.environ.get("FITNESS_MODEL", "sonnet"),
         budget_usd=float(os.environ.get("FITNESS_BUDGET_USD", "0.50")),
-        # Off until the Strava sign-in exists on the volume; an unauthenticated server
-        # would only add a failed connection to every run.
-        strava=os.environ.get("STRAVA_ENABLED") == "1",
+        strava=strava_enabled(),
     ))
     final = None
     tools: list[str] = []
@@ -151,7 +165,8 @@ async def _run_agent(prompt: str) -> tuple[str | None, float]:
 
 async def run_fitness(changes: dict, snapshot_path: str, context: dict | None = None,
                       garmin_error: str | None = None) -> tuple[str | None, float]:
-    return await _run_agent(build_fitness_prompt(changes, snapshot_path, context=context, garmin_error=garmin_error))
+    return await _run_agent(build_fitness_prompt(changes, snapshot_path, context=context, garmin_error=garmin_error,
+                                                 strava=strava_enabled()))
 
 
 async def run_status(note: str, context: dict | None, garmin_error: str | None = None) -> tuple[str | None, float]:

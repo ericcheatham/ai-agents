@@ -101,3 +101,25 @@ def config_summary(env) -> str:
     present = sorted(n for n in CONFIG_NAMES if env.get(n))
     missing = sorted(n for n in CONFIG_NAMES if not env.get(n))
     return f"config set: {', '.join(present) or '-'}; missing: {', '.join(missing) or '-'}"
+
+
+def format_progress(baseline: bool, changes: int, logged: int, context: dict | None,
+                    garmin_error: str | None, strava: bool) -> str:
+    """What each source returned, so the wait before the report says something."""
+    values = f"{logged} logged value{'' if logged == 1 else 's'}"
+    if baseline:
+        qc = f"QuickCoach: first read ({values})"
+    elif changes:
+        qc = f"QuickCoach: {changes} change{'' if changes == 1 else 's'} ({values})"
+    else:
+        qc = f"QuickCoach: no changes since the last read ({values})"
+    if context is None:
+        garmin = f"Garmin: couldn't read today ({garmin_error})" if garmin_error else "Garmin: not connected"
+    elif garmin_error:
+        garmin = f"Garmin: couldn't read today ({garmin_error}); using {context['history_days']} saved days"
+    else:
+        last = context["timeline"][-1]["date"] if context.get("timeline") else None
+        through = f" through {last[5:7]}/{last[8:10]}" if last else ""
+        garmin = f"Garmin: {context['history_days']} days of history{through}"
+    lines = [qc, garmin] + (["Strava: on"] if strava else []) + ["Analyzing…"]
+    return "\n".join(lines)

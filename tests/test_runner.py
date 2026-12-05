@@ -166,3 +166,23 @@ def test_tool_calls_lists_tool_use_names():
 def test_mcp_status_reads_init_message(msg, expected):
     from runtime.runner import mcp_status
     assert mcp_status(msg) == expected
+
+
+STRAVA_CTX = {"history_days": 28, "baselines": {}, "readiness": {}, "readiness_estimate": None,
+       "last_quickcoach_session": None,
+       "timeline": [{"date": "2026-11-22", "training": []}, {"date": "2026-12-05", "training": []}]}
+
+
+@pytest.mark.parametrize("strava, present", [(True, True), (False, False)])
+def test_fitness_prompt_asks_for_strava_only_when_enabled(strava, present):
+    p = build_fitness_prompt(CHANGES, "snap.json", context=STRAVA_CTX, strava=strava)
+    assert ("mcp__strava__list_activities" in p) is present
+
+
+def test_strava_instruction_covers_timeline_range():
+    p = build_fitness_prompt(CHANGES, "snap.json", context=STRAVA_CTX, strava=True)
+    assert "2026-11-22" in p and "2026-12-05" in p
+
+
+def test_turn_limit_leaves_room_for_strava():
+    assert agent_options_kwargs(repo="/r", model="sonnet", budget_usd=0.5, strava=True)["max_turns"] >= 20

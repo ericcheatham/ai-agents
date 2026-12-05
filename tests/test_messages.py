@@ -78,3 +78,27 @@ def test_config_summary_names_only_never_values():
     assert "secret-123" not in s
     assert s.startswith("config set: QUICKCOACH_URL, TELEGRAM_BOT_TOKEN; missing: ")
     assert "GARMIN_PERSONAL_API_KEY" in s.split("missing: ")[1]
+
+
+import pytest
+
+from runtime.messages import format_progress
+
+ROWS = [{"date": "2026-12-04"}, {"date": "2026-12-05"}]
+
+
+@pytest.mark.parametrize("kwargs, expected", [
+    (dict(baseline=False, changes=0, logged=7, context={"history_days": 28, "timeline": ROWS}, garmin_error=None,
+          strava=True),
+     "QuickCoach: no changes since the last read (7 logged values)\n"
+     "Garmin: 28 days of history through 12/05\nStrava: on\nAnalyzing…"),
+    (dict(baseline=False, changes=2, logged=7, context=None, garmin_error=None, strava=False),
+     "QuickCoach: 2 changes (7 logged values)\nGarmin: not connected\nAnalyzing…"),
+    (dict(baseline=True, changes=0, logged=1, context={"history_days": 3, "timeline": ROWS},
+          garmin_error="HTTP 500", strava=False),
+     "QuickCoach: first read (1 logged value)\nGarmin: couldn't read today (HTTP 500); using 3 saved days\nAnalyzing…"),
+    (dict(baseline=False, changes=0, logged=0, context=None, garmin_error="HTTP 500", strava=False),
+     "QuickCoach: no changes since the last read (0 logged values)\nGarmin: couldn't read today (HTTP 500)\nAnalyzing…"),
+])
+def test_format_progress(kwargs, expected):
+    assert format_progress(**kwargs) == expected

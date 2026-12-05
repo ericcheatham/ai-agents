@@ -10,8 +10,8 @@ from telegram import Update
 from telegram.constants import ChatAction
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
-from runtime.messages import config_summary, format_report, format_status, format_tr, is_allowed, logged_value, parse_tr
-from runtime.runner import describe_error, run_fitness, run_status
+from runtime.messages import config_summary, format_progress, format_report, format_status, format_tr, is_allowed, logged_value, parse_tr
+from runtime.runner import describe_error, run_fitness, run_status, strava_enabled
 from datetime import date, datetime
 
 from tools.fitness.context import build_context
@@ -67,7 +67,7 @@ async def report(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not url:
         await msg.reply_text("QUICKCOACH_URL isn't set.")
         return
-    await msg.reply_text("Reading QuickCoach… (about a minute)")
+    status = await msg.reply_text("Reading QuickCoach and Garmin… (about a minute)")
     await update.effective_chat.send_action(ChatAction.TYPING)
     try:
         out = await quickcoach_run(url, _data_dir())
@@ -83,10 +83,12 @@ async def report(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     log.info("quickcoach: %d plans, %d changes, %d exercises with logged values",
              len(snap["plans"]), len(result["changes"]), logged)
     plain = format_report(result, plan_count=len(snap["plans"]))
-    await msg.reply_text("Got it. Analyzing…")
-    await update.effective_chat.send_action(ChatAction.TYPING)
     snapshot_path = str(sorted(_data_dir().glob("*.json"))[-1])
     context, garmin_error = await _fitness_context(snap)
+    # One message edited in place, so the chat keeps a single line per source, not a stack of waits.
+    await status.edit_text(format_progress(result["baseline"], len(result["changes"]), logged, context,
+                                           garmin_error, strava_enabled()))
+    await update.effective_chat.send_action(ChatAction.TYPING)
     try:
         text, cost = await run_fitness(result, snapshot_path, context=context, garmin_error=garmin_error)
     except Exception as e:
