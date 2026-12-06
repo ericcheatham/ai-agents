@@ -1,7 +1,8 @@
 import json
 from types import SimpleNamespace
 
-from runtime.runner import build_fitness_prompt, report_from_result, agent_options_kwargs
+from runtime.prompts import build_fitness_prompt
+from runtime.runner import report_from_result, agent_options_kwargs
 
 
 CHANGES = {"baseline": False, "changes": [
@@ -115,7 +116,7 @@ STATUS_CTX = dict(CTX, status_candidate={"label": "overreaching", "reasons": ["7
 
 
 def test_status_prompt_has_note_candidate_and_data():
-    from runtime.runner import build_status_prompt
+    from runtime.prompts import build_status_prompt
     p = build_status_prompt("Felt okay considering I went out last night", STATUS_CTX)
     assert "Felt okay considering I went out last night" in p
     assert '"label": "overreaching"' in p
@@ -127,7 +128,7 @@ def test_status_prompt_has_note_candidate_and_data():
 
 
 def test_status_prompt_without_garmin():
-    from runtime.runner import build_status_prompt
+    from runtime.prompts import build_status_prompt
     p = build_status_prompt("ran", None, garmin_error="boom")
     assert "Garmin couldn't be read today (boom)" in p
 
@@ -165,7 +166,7 @@ def test_main_run_has_no_strava():
 
 
 def test_strava_fetch_options_are_minimal():
-    from runtime.runner import strava_fetch_options
+    from runtime.strava_fetch import options as strava_fetch_options
     kw = strava_fetch_options("/r")
     assert kw["model"] == "haiku"
     assert kw["allowed_tools"] == ["mcp__strava__list_activities"]
@@ -175,7 +176,7 @@ def test_strava_fetch_options_are_minimal():
 
 
 def test_strava_fetch_prompt_names_range():
-    from runtime.runner import strava_fetch_prompt
+    from runtime.strava_fetch import prompt as strava_fetch_prompt
     p = strava_fetch_prompt("2026-11-22", "2026-12-05")
     assert "2026-11-22T00:00:00" in p and "2026-12-05T23:59:59" in p and "use_preferred_units" in p
 
@@ -185,14 +186,14 @@ LIST_RESULT = '{"activities": [], "value_units": {"distance": "miles"}}'
 
 @pytest.mark.parametrize("content", [LIST_RESULT, [{"type": "text", "text": LIST_RESULT}]])
 def test_strava_result_reads_tool_output(content):
-    from runtime.runner import strava_result
+    from runtime.strava_fetch import result_from as strava_result
     msgs = [SimpleNamespace(content=[SimpleNamespace(id="t1", name="mcp__strava__list_activities", input={})]),
             SimpleNamespace(content=[SimpleNamespace(tool_use_id="t1", content=content, is_error=False)])]
     assert strava_result(msgs) == {"activities": [], "value_units": {"distance": "miles"}}
 
 
 def test_strava_result_none_on_error_or_missing():
-    from runtime.runner import strava_result
+    from runtime.strava_fetch import result_from as strava_result
     err = [SimpleNamespace(content=[SimpleNamespace(id="t1", name="mcp__strava__list_activities", input={})]),
            SimpleNamespace(content=[SimpleNamespace(tool_use_id="t1", content="auth failed", is_error=True)])]
     assert strava_result(err) is None
@@ -203,7 +204,7 @@ WEATHER = {"high_f": 61, "low_f": 45, "morning_7_to_9": {"temp_f": "44-46"}, "ra
 
 
 def test_morning_prompt_has_body_weather_and_shape():
-    from runtime.runner import build_morning_prompt
+    from runtime.prompts import build_morning_prompt
     p = build_morning_prompt(STRAVA_CTX, WEATHER)
     assert '"rain_from": "14:00"' in p
     assert "2026-12-05" in p  # timeline rows
@@ -213,6 +214,6 @@ def test_morning_prompt_has_body_weather_and_shape():
 
 
 def test_morning_prompt_without_weather_says_so():
-    from runtime.runner import build_morning_prompt
+    from runtime.prompts import build_morning_prompt
     p = build_morning_prompt(STRAVA_CTX, None, weather_error="timeout")
     assert "Forecast unavailable (timeout)" in p

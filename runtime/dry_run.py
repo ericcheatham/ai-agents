@@ -14,7 +14,7 @@ from tools.fitness.history import load_store, merge_summary
 from tools.garmin.summary import summarize
 from tools.quickcoach.diff import diff
 
-from .runner import build_fitness_prompt
+from .prompts import build_fitness_prompt
 
 
 def main() -> int:
