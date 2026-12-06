@@ -17,7 +17,8 @@ def merge_summary(store: dict, summary: dict) -> dict:
     for a in summary.get("activities", []):
         acts[_key(a)] = a
     return {"days": dict(sorted(days.items())), "activities": dict(sorted(acts.items())),
-            "readiness_logged": dict(store.get("readiness_logged", {}))}
+            "readiness_logged": dict(store.get("readiness_logged", {})),
+            "strava": dict(store.get("strava", {}))}
 
 
 def load_store(path: Path) -> dict:

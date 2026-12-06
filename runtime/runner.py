@@ -9,10 +9,10 @@ from pathlib import Path
 log = logging.getLogger("runner")
 REPO = Path(__file__).resolve().parent.parent
 TOOLS = ["Read", "Glob", "Grep", "Edit", "Write"]
-# Strava only registers clients named "Claude Code", so Strava is reached through the
-# agent's own Claude Code CLI rather than our Python. Two read tools keep token cost down.
+# Strava only registers clients named "Claude Code", so a tiny Haiku run of the bundled
+# Claude Code CLI makes the call and our code reads the tool result off the message stream.
 STRAVA_MCP = {"type": "http", "url": "https://mcp.strava.com/mcp"}
-STRAVA_TOOLS = ["mcp__strava__list_activities", "mcp__strava__get_activity_performance"]
+STRAVA_LIST = "mcp__strava__list_activities"
 
 def _estimate_line(est: dict | None) -> str:
     if not est or est.get("score") is None:
@@ -30,7 +30,7 @@ def _body_section(context: dict | None, garmin_error: str | None) -> str:
     short = (f"Only {context['history_days']} days of Garmin history so far, so baselines are empty until 7 days "
              "exist and 4-week load until 28. Say what can't be judged yet instead of guessing. "
              if context["history_days"] < 28 else "")
-    return f"""{failed}{short}Body and training, computed in code from Garmin and QuickCoach. Use these numbers; don't recompute them.
+    return f"""{failed}{short}Body and training, computed in code from Garmin, Strava and QuickCoach. Use these numbers; don't recompute them.
 
 Dates: sleep, HRV and resting HR on a date are for the night that ended that morning, so training on day D shows up in day D+1's row. Garmin's own Training Readiness score isn't available on its Personal API; the readiness block uses the same inputs.
 
@@ -39,28 +39,18 @@ Readiness today: {json.dumps(context["readiness"])}
 {_estimate_line(context.get("readiness_estimate"))}
 Last QuickCoach session: {json.dumps(context["last_quickcoach_session"])}
 
-Timeline, one row per day (training: Garmin activities and completed QuickCoach sessions; notes: what Eric texted that day):
+Timeline, one row per day (training: Garmin activities, with Strava's weather, elevation, cadence and PRs after "| Strava:" when both recorded it; Strava-only activities; completed QuickCoach sessions. notes: what Eric texted that day):
 {timeline}"""
 
 
-def _strava_line(context: dict | None) -> str:
-    # "When present" in AGENT.md read as optional and the agent never called Strava,
-    # so the call is asked for here with the dates filled in.
-    rows = (context or {}).get("timeline") or []
-    if not rows:
-        return ""
-    return (f"\n\nStrava: call mcp__strava__list_activities once for {rows[0]['date']} to {rows[-1]['date']} "
-            "before writing. Apply the Strava rules in AGENT.md to what it returns.")
-
-
 def build_fitness_prompt(changes: dict, snapshot_path: str, context: dict | None = None,
-                         garmin_error: str | None = None, strava: bool = False) -> str:
+                         garmin_error: str | None = None) -> str:
     if changes["baseline"]:
         focus = ("This is the first read, so there are no changes yet. Give a short overview instead: "
                  "what's completed recently, what's pending, and the logged numbers worth watching.")
     else:
         focus = "Analyze these changes since the last read."
-    sources = _body_section(context, garmin_error) + (_strava_line(context) if strava else "")
+    sources = _body_section(context, garmin_error)
     return f"""Run the fitness agent. Follow agents/fitness/AGENT.md, shared/knowledge-rules.md, and the knowledge files in agents/fitness/knowledge/.
 
 QuickCoach has already been read for you. Do not run tools.quickcoach. {focus}
@@ -96,20 +86,96 @@ Status: <label>
 then 2-3 short lines on why, citing numbers from the inputs and the note."""
 
 
-def agent_options_kwargs(repo: str, model: str, budget_usd: float, strava: bool = False) -> dict:
-    kw = {
+def build_morning_prompt(context: dict | None, weather: dict | None, garmin_error: str | None = None,
+                         weather_error: str | None = None) -> str:
+    sky = (f"Weather today (Open-Meteo forecast for Brooklyn, computed in code): {json.dumps(weather)}"
+           if weather else f"Forecast unavailable ({weather_error or 'unknown'}). Say so in one short line.")
+    return f"""Run the fitness agent's 7:00 morning check-in. Follow agents/fitness/AGENT.md, shared/knowledge-rules.md, and the knowledge files in agents/fitness/knowledge/.
+
+Garmin, Strava (when connected) and the forecast were pulled for you just now. QuickCoach was not read; the last session below comes from the saved snapshot.
+
+If today's row has no sleep_h, last night hasn't synced from the watch yet: say that in one line and make no claims about last night's sleep, HRV or resting HR.
+
+{_body_section(context, garmin_error)}
+
+{sky}
+
+If the new day tests an open hypothesis, update its tally in agents/fitness/knowledge/hypotheses.md under the Learning rules in AGENT.md. Do not write a log file. Do not commit or push. Do not touch anything else. Do not suggest workouts; describe the body and the day.
+
+Your final message is sent to Telegram as-is: plain text, no markdown, phone-sized, in this shape:
+Good morning. Pulled last night's sleep, today's readiness and the weather.
+Sleep: hours, score, and how it compares with the 3-night average.
+Readiness: the estimate, its band and its limiting factor.
+Body: HRV and resting HR against baseline, plus HRV status.
+Recovery: what recent training is still costing, from the timeline.
+Weather: the 7-9am window for a run, the high and low, and when rain is likely.
+Learning: only if a tally changed this morning, one line per change."""
+
+
+async def run_morning(context: dict | None, weather: dict | None, garmin_error: str | None = None,
+                      weather_error: str | None = None) -> tuple[str | None, float]:
+    return await _run_agent(build_morning_prompt(context, weather, garmin_error, weather_error))
+
+
+def agent_options_kwargs(repo: str, model: str, budget_usd: float) -> dict:
+    return {
         "cwd": repo,
         "model": model,
-        "allowed_tools": TOOLS + (STRAVA_TOOLS if strava else []),
+        "allowed_tools": TOOLS,
         "disallowed_tools": ["Bash", "WebFetch", "WebSearch"],
         "permission_mode": "acceptEdits",
         "max_turns": 20,
         "max_budget_usd": budget_usd,
         "setting_sources": ["project"],
     }
-    if strava:
-        kw["mcp_servers"] = {"strava": STRAVA_MCP}
-    return kw
+
+
+def strava_fetch_options(repo: str) -> dict:
+    return {
+        "cwd": repo,
+        "model": "haiku",
+        "allowed_tools": [STRAVA_LIST],
+        "disallowed_tools": ["Bash", "WebFetch", "WebSearch", "Read", "Write", "Edit", "Glob", "Grep"],
+        "mcp_servers": {"strava": STRAVA_MCP},
+        "max_turns": 3,
+        "max_budget_usd": 0.05,
+        "setting_sources": [],  # no CLAUDE.md or AGENT.md: this run only makes one call
+    }
+
+
+def strava_fetch_prompt(start: str, end: str) -> str:
+    return (f"Call {STRAVA_LIST} exactly once with range_start {start}T00:00:00, range_end {end}T23:59:59, "
+            "first 100, use_preferred_units true. Then reply with the single word done.")
+
+
+def strava_result(messages) -> dict | None:
+    ids = {b.id for m in messages for b in getattr(m, "content", None) or []
+           if getattr(b, "name", None) == STRAVA_LIST and hasattr(b, "id")}
+    for m in messages:
+        for b in getattr(m, "content", None) or []:
+            if getattr(b, "tool_use_id", None) in ids and not getattr(b, "is_error", False):
+                c = b.content
+                text = c if isinstance(c, str) else "".join(x.get("text", "") for x in c or [])
+                try:
+                    return json.loads(text)
+                except ValueError:
+                    log.warning("strava: tool result wasn't JSON: %s", text[:150])
+    return None
+
+
+async def fetch_strava(start: str, end: str) -> dict | None:
+    from claude_agent_sdk import ClaudeAgentOptions, query
+
+    messages = []
+    options = ClaudeAgentOptions(**strava_fetch_options(os.environ.get("AGENT_WORKSPACE", str(REPO))))
+    async for message in query(prompt=strava_fetch_prompt(start, end), options=options):
+        messages.append(message)
+        if servers := mcp_status(message):
+            log.info("strava fetch mcp: %s", ", ".join(servers))
+    cost = next((getattr(m, "total_cost_usd", 0) or 0 for m in messages if hasattr(m, "total_cost_usd")), 0)
+    raw = strava_result(messages)
+    log.info("strava fetch: $%.4f, %s", cost, "ok" if raw is not None else "no result")
+    return raw
 
 
 def report_from_result(result) -> tuple[str | None, float]:
@@ -145,7 +211,6 @@ async def _run_agent(prompt: str) -> tuple[str | None, float]:
         repo=os.environ.get("AGENT_WORKSPACE", str(REPO)),
         model=os.environ.get("FITNESS_MODEL", "sonnet"),
         budget_usd=float(os.environ.get("FITNESS_BUDGET_USD", "0.50")),
-        strava=strava_enabled(),
     ))
     final = None
     tools: list[str] = []
@@ -165,8 +230,7 @@ async def _run_agent(prompt: str) -> tuple[str | None, float]:
 
 async def run_fitness(changes: dict, snapshot_path: str, context: dict | None = None,
                       garmin_error: str | None = None) -> tuple[str | None, float]:
-    return await _run_agent(build_fitness_prompt(changes, snapshot_path, context=context, garmin_error=garmin_error,
-                                                 strava=strava_enabled()))
+    return await _run_agent(build_fitness_prompt(changes, snapshot_path, context=context, garmin_error=garmin_error))
 
 
 async def run_status(note: str, context: dict | None, garmin_error: str | None = None) -> tuple[str | None, float]:

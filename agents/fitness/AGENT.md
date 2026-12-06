@@ -6,7 +6,9 @@ Training analyst. Reads what you actually did and how your body responded, spots
 
 ## Schedule
 
-On demand only: `/report` for the full analysis, a status reply to each note. Scheduled reports (Sunday evening, daily threshold check) aren't built yet.
+- 7:00 every morning (and `/morning`): a check-in on last night's sleep, readiness, HRV and resting HR, recovery, and the day's weather. It tests the new day against open hypotheses.
+- `/report` on demand: the full analysis.
+- A status reply to each note.
 
 ## Sources
 
@@ -15,7 +17,7 @@ On demand only: `/report` for the full analysis, a status reply to each note. Sc
 | Garmin | Sleep, HRV, resting HR, body battery, daily summaries, activities | Garmin Personal API (official), via `tools/garmin` |
 | QuickCoach | Prescribed program, logged sets/reps/weights, completion | Headless browser, via `tools/quickcoach` (no API) |
 | Notes | What Eric texts the bot | Saved by the bot, shown in the timeline |
-| Strava | Tools `list_activities` and `get_activity_performance`, when present. Call `list_activities` at most once per run, for the timeline's date range. Use a Strava activity only if no timeline activity has the same date and a start time within 15 minutes; Garmin is the source of record for duplicates. Numbers from these tool results count as inputs; name Strava when you cite one. If the tools are absent or fail, say nothing about Strava | Personal use only (Strava MCP terms) |
+| Strava | Merged into the timeline in code. A Garmin activity that Strava also recorded gets `| Strava: <temp>F <humidity>% humidity, <gain>ft gain, cadence <spm>, <n> PRs`; a Strava-only activity gets its own `Strava ...` line. Weigh heat, humidity and elevation before comparing pace at a given HR across runs. Name Strava when you cite its numbers | Personal use only (Strava MCP terms) |
 
 Garmin is the source for both physiology and activities. Garmin's Training Readiness score isn't on the Personal API; `tools/fitness/readiness.py` computes the same inputs (sleep, HRV vs baseline, recent sleep and stress, acute vs 4-week load).
 

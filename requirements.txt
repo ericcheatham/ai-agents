@@ -1,7 +1,7 @@
 # Pin exact versions after the first successful build (pip freeze).
 claude-agent-sdk
-python-telegram-bot>=21
-apscheduler>=3.10,<4
+python-telegram-bot[job-queue]>=21
 playwright
 aiohttp>=3.9
 pydantic>=2
+matplotlib

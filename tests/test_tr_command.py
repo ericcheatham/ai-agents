@@ -30,3 +30,19 @@ def test_logged_value_records_time_only_for_today():
     from runtime.messages import logged_value
     assert logged_value("2026-12-05", 46, "2026-12-05", "16:02") == {"score": 46, "at": "16:02"}
     assert logged_value("2026-12-04", 52, "2026-12-05", "16:02") == {"score": 52, "at": None}
+
+
+def test_morning_is_scheduled_daily_at_7_new_york():
+    from datetime import time
+    from zoneinfo import ZoneInfo
+
+    from runtime.bot import schedule_morning
+
+    calls = []
+
+    class FakeQueue:
+        def run_daily(self, callback, time, name):
+            calls.append((time, name))
+
+    schedule_morning(type("App", (), {"job_queue": FakeQueue()})())
+    assert calls == [(time(7, 0, tzinfo=ZoneInfo("America/New_York")), "morning")]

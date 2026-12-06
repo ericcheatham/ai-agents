@@ -21,4 +21,4 @@ Data quality: you can only analyze what's logged. Exercises marked Done with no 
 Free text Eric sends the bot, saved with date and time, shown in the timeline row for that day.
 
 ## Strava
-Official Strava MCP (https://mcp.strava.com/mcp), read-only, needs a Strava subscription. Strava only registers clients named "Claude Code", so our Python can't call it; the agent's bundled Claude Code CLI does, with the sign-in stored in CLAUDE_CONFIG_DIR on the volume. Garmin stays the source of record; Strava fills activities Garmin lacks. Personal use only.
+Official Strava MCP (https://mcp.strava.com/mcp), read-only, needs a Strava subscription. Strava only registers clients named "Claude Code", so a small Haiku run of the bundled Claude Code CLI calls list_activities and code reads the result; the sign-in is in CLAUDE_CONFIG_DIR on the volume. Garmin stays the source of record. On runs both recorded, the timeline adds Strava's weather, elevation gain, cadence and PR count; Strava-only activities get their own line. Personal use only.

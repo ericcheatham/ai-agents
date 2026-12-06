@@ -9,7 +9,8 @@ Analyzes training and recovery. It never suggests workouts; your coach's QuickCo
 | QuickCoach | headless browser reads your client page | `tools/quickcoach/` |
 | Garmin | official Personal API | `tools/garmin/` |
 | Your notes | anything you text the bot | `tools/fitness/notes.py` |
-| Strava | official Strava MCP, called by the agent itself (Strava only registers Claude Code clients); on when `STRAVA_ENABLED=1` | ~1–3k more tokens per report (estimate) |
+| Strava | official Strava MCP. Strava only registers Claude Code clients, so a Haiku run makes one `list_activities` call and code reads the result; weather, elevation, cadence and PRs are merged into the timeline. On when `STRAVA_ENABLED=1` | ~$0.01–0.02 per fetch (estimate) |
+| Weather | Open-Meteo forecast for Brooklyn, morning check-in only | free |
 
 Code lines everything up by date and computes baselines (28-day medians), load (7-day vs 4-week), a readiness estimate and a status label (`tools/fitness/`). The agent gets those numbers and doesn't recompute them.
 
@@ -17,12 +18,15 @@ Code lines everything up by date and computes baselines (28-day medians), load (
 
 ```mermaid
 flowchart TD
-    You([You on Telegram]) -->|/report, notes, /tr| Bot
+    You([You on Telegram]) -->|/report, /morning, notes, /tr| Bot
+    Clock([7:00 daily job]) --> Bot
 
     subgraph Fly["Fly.io machine (1GB)"]
         Bot[runtime/bot.py]
         QC[tools/quickcoach<br/>headless Chromium]
         GA[tools/garmin<br/>Personal API client]
+        ST[Haiku run<br/>Strava MCP list_activities]
+        WX[tools/weather<br/>Open-Meteo]
         FIT[tools/fitness<br/>timeline, baselines, readiness,<br/>estimate, status candidate]
         Agent[Claude Agent SDK<br/>fitness agent]
         subgraph Vol["/data volume"]
@@ -33,9 +37,12 @@ flowchart TD
 
     Bot --> QC -->|diff vs last snapshot| Data
     Bot --> GA -->|7 or 28 days, merged| Data
+    Bot --> ST -->|matched to Garmin by start time| Data
+    Bot --> WX -->|morning only| Agent
     Data --> FIT -->|compact context, numbers computed in code| Agent
     Agent <-->|reads AGENT.md, tests and updates hypotheses| WS
     Agent -->|plain-text report or status| Bot --> You
+    WS -->|hypothesis tallies| Chart[tally chart PNG] --> You
 
     QC -.->|reads| QCWeb[(QuickCoach website)]
     GA -.->|reads| GarminAPI[(Garmin Personal API)]
@@ -48,7 +55,9 @@ Code does everything deterministic: fetching, diffing, aligning by date, baselin
 
 | Message | What happens | Cost |
 |---|---|---|
-| `/report` | reads QuickCoach + Garmin, full analysis, tests hypotheses | ~$0.10 |
+| 7:00 daily | morning check-in: sleep, readiness, HRV/RHR, recovery, weather; tests hypotheses | ~$0.10 (Sonnet) |
+| `/morning` | the same check-in, now | ~$0.10 |
+| `/report` | reads QuickCoach + Garmin + Strava, full analysis, tests hypotheses, then sends the hypothesis chart | ~$0.10 |
 | any text | saved as a note; replies `Status: <label>` with why | ~$0.05–0.10 |
 | `/tr 46` | logs Garmin's Training Readiness from your watch, compares with the estimate | free |
 | `/status` | last QuickCoach read | free |

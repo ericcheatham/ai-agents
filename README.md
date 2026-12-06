@@ -4,7 +4,7 @@ Personal agents that work for Eric and report over Telegram. Each agent's behavi
 
 | Agent | Status | What it does |
 |---|---|---|
-| [fitness](agents/fitness/README.md) | Running locally | Reads QuickCoach and Garmin, analyzes training and recovery, learns patterns, answers notes with a status |
+| [fitness](agents/fitness/README.md) | Deployed on Fly | Reads QuickCoach, Garmin and Strava, sends a 7:00 morning check-in, analyzes training and recovery on `/report`, learns patterns, answers notes with a status |
 | [job-hunt](agents/job-hunt/README.md) | Spec only | Finds roles, tracks the pipeline, sends a weekday digest |
 
 ## How it fits together
@@ -17,7 +17,7 @@ agents/<name>/log/          one file per run
 shared/knowledge-rules.md   rules every agent follows when editing files
 CLAUDE.md                   shared rules loaded into every agent run
 
-tools/      data collection and math, no LLM: quickcoach/, garmin/, fitness/
+tools/      data collection and math, no LLM: quickcoach/, garmin/, strava/, weather/, fitness/
 runtime/    the Telegram bot and the code that runs agents
 tests/      pytest
 data/       local data: snapshots, Garmin history, notes (gitignored, private)
@@ -46,6 +46,7 @@ pytest -q
 | `ANTHROPIC_API_KEY` | any agent run | console.anthropic.com |
 | `QUICKCOACH_URL` | fitness | your QuickCoach client link (secret) |
 | `GARMIN_PERSONAL_API_KEY` | fitness | Garmin Connect web > Settings > Personal API Key |
+| `STRAVA_ENABLED` | fitness | `1` after the one-time sign-in in [docs/strava-setup.md](docs/strava-setup.md) |
 
 Then see each agent's README for its commands. Only one copy of the bot can run per Telegram token, so stop the local bot before the deployed one starts (and vice versa).
 

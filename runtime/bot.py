@@ -11,9 +11,12 @@ from telegram.constants import ChatAction
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
 from runtime.messages import config_summary, format_progress, format_report, format_status, format_tr, is_allowed, logged_value, parse_tr
-from runtime.runner import describe_error, run_fitness, run_status, strava_enabled
-from datetime import date, datetime
+from runtime.runner import describe_error, fetch_strava, run_fitness, run_morning, run_status, strava_enabled
+import json
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
+from tools.fitness.chart import parse_tallies, tally_chart
 from tools.fitness.context import build_context
 from tools.fitness.estimate import estimate, fit
 from tools.fitness.history import load_store, merge_summary, save_store
@@ -21,9 +24,13 @@ from tools.fitness.notes import Note, append_note, load_notes
 from tools.garmin.week import read_week
 from tools.quickcoach.run import run as quickcoach_run
 from tools.quickcoach.snapshot import latest_snapshot
+from tools.strava.store import merge_strava, parse_activities
+from tools.weather.forecast import fetch_forecast
 
 log = logging.getLogger("bot")
+MORNING_AT = time(7, 0, tzinfo=ZoneInfo("America/New_York"))
 HELP = ("Fitness bot\n/status: last QuickCoach read\n/report: read QuickCoach + Garmin and analyze\n"
+        "/morning: the 7:00 check-in now (sleep, readiness, weather)\n"
         "/tr 46: log today's Garmin Training Readiness (or /tr 2026-12-04 52)\n"
         "Any other text: saved as a note; I reply with your current status")
 
@@ -99,6 +106,22 @@ async def report(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         await _send_long(msg, plain if "Analysis failed" in plain else plain + "\n\n(Analysis unavailable.)")
         return
     await _send_long(msg, f"{text}\n\n— ${cost:.3f}")
+    await _send_tally_chart(msg)
+
+
+def _hypotheses_path() -> Path:
+    workspace = Path(os.environ.get("AGENT_WORKSPACE", Path(__file__).resolve().parent.parent))
+    return workspace / "agents" / "fitness" / "knowledge" / "hypotheses.md"
+
+
+async def _send_tally_chart(msg) -> None:
+    path = _hypotheses_path()
+    try:
+        png = tally_chart(parse_tallies(path.read_text())) if path.exists() else None
+        if png:
+            await msg.reply_photo(png)
+    except Exception:  # a broken chart shouldn't hide the report that was already sent
+        log.exception("tally chart failed")
 
 
 def _history_path() -> Path:
@@ -167,14 +190,80 @@ async def _fitness_context(snap: dict) -> tuple[dict | None, str | None]:
         except Exception as e:  # the report still goes out, from saved history
             log.exception("garmin read failed")
             error = str(e)[:200]
+    if strava_enabled():
+        store = await _refresh_strava(store, data)
+        save_store(path, store)
     if not store["days"]:
         return None, error
     return build_context(snap, store, date.today().isoformat(), notes=load_notes(_notes_path())), error
 
 
+async def _refresh_strava(store: dict, data: Path) -> dict:
+    """Pull Strava (28 days until we have some, then 7). A failure only costs the Strava fields."""
+    today = date.today()
+    days = 7 if store.get("strava") else 28
+    try:
+        raw = await fetch_strava((today - timedelta(days=days - 1)).isoformat(), today.isoformat())
+        if raw is None:
+            return store
+        raw_dir = data / "strava" / "raw"
+        raw_dir.mkdir(parents=True, exist_ok=True)
+        (raw_dir / f"{today.isoformat()}.json").write_text(json.dumps(raw))
+        acts = parse_activities(raw)
+        log.info("strava: fetched %d activities; history %d", len(acts), len(merge_strava(store, acts)["strava"]))
+        return merge_strava(store, acts)
+    except Exception:
+        log.exception("strava fetch failed")
+        return store
+
+
 async def _send_long(msg, text: str) -> None:
     for i in range(0, len(text), 4000):  # Telegram caps messages at 4096 chars
         await msg.reply_text(text[i:i + 4000])
+
+
+async def _morning_text() -> str:
+    snap = latest_snapshot(_data_dir()) or {}
+    context, garmin_error = await _fitness_context(snap)
+    weather, weather_error = None, None
+    try:
+        weather = await fetch_forecast()
+    except Exception as e:  # the check-in still goes out without weather
+        log.exception("forecast failed")
+        weather_error = str(e)[:150]
+    try:
+        text, cost = await run_morning(context, weather, garmin_error, weather_error)
+    except Exception as e:
+        log.exception("morning agent failed")
+        return f"Morning check-in failed: {describe_error(e)}"
+    return f"{text}\n\n— ${cost:.3f}" if text else "Morning check-in failed: the agent returned nothing."
+
+
+async def morning_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if not await _allowed(update):
+        return
+    status = await update.effective_message.reply_text("Pulling Garmin, Strava and the forecast…")
+    await update.effective_chat.send_action(ChatAction.TYPING)
+    text = await _morning_text()
+    await status.delete()
+    await _send_long(update.effective_message, text)
+
+
+async def morning_job(context: ContextTypes.DEFAULT_TYPE) -> None:
+    chat = _chat_id()
+    if not chat:
+        log.warning("morning: TELEGRAM_CHAT_ID not set, skipping")
+        return
+    text = await _morning_text()
+    for i in range(0, len(text), 4000):
+        await context.bot.send_message(chat_id=int(chat), text=text[i:i + 4000])
+
+
+def schedule_morning(app) -> None:
+    if app.job_queue is None:  # python-telegram-bot without its job-queue extra
+        log.warning("morning: no job queue, the 7:00 check-in won't run")
+        return
+    app.job_queue.run_daily(morning_job, time=MORNING_AT, name="morning")
 
 
 def main() -> None:
@@ -189,6 +278,8 @@ def main() -> None:
     app.add_handler(CommandHandler("status", status))
     app.add_handler(CommandHandler("report", report))
     app.add_handler(CommandHandler("tr", log_readiness))
+    app.add_handler(CommandHandler("morning", morning_cmd))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, note))
     app.add_handler(MessageHandler(filters.ALL, help_cmd))
+    schedule_morning(app)
     app.run_polling(drop_pending_updates=True)

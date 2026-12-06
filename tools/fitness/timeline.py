@@ -58,6 +58,46 @@ def _activity_line(a: dict) -> str:
     return " ".join(parts)
 
 
+def _strava_extra(s: dict) -> str:
+    parts = []
+    if s.get("temp_f") is not None:
+        parts.append(f"{s['temp_f']}F" + (f" {s['humidity']}% humidity" if s.get("humidity") is not None else ""))
+    if s.get("elev_ft"):
+        parts.append(f"{s['elev_ft']}ft gain")
+    if s.get("cadence"):
+        parts.append(f"cadence {s['cadence']}")
+    if s.get("prs"):
+        parts.append(f"{s['prs']} PR{'' if s['prs'] == 1 else 's'}")
+    return ", ".join(parts)
+
+
+def _strava_line(s: dict) -> str:
+    head = [f"Strava {s['type']}"]
+    if s.get("mi"):
+        head.append(f"{s['mi']}mi")
+    if s.get("moving_min") is not None:
+        head.append(f"{s['moving_min']}min")
+    if s.get("pace_s_mi"):
+        head.append(f"pace {s['pace_s_mi'] // 60}:{s['pace_s_mi'] % 60:02d}/mi")
+    extra = _strava_extra(s)
+    return " ".join(head) + (f", {extra}" if extra else "")
+
+
+def _minutes(hhmm: str) -> int:
+    h, m = hhmm.split(":")
+    return int(h) * 60 + int(m)
+
+
+def _match(garmin: dict, strava: list[dict]) -> dict | None:
+    # Same workout recorded twice: the watch syncs to both, so start times agree within minutes.
+    if not garmin.get("start"):
+        return None
+    for s in strava:
+        if s.get("start") and abs(_minutes(s["start"]) - _minutes(garmin["start"])) <= 15:
+            return s
+    return None
+
+
 def _dates(start: str, end: str):
     d, last = date.fromisoformat(start), date.fromisoformat(end)
     while d <= last:
@@ -71,7 +111,15 @@ def build_timeline(store: dict, sessions: list[dict], start: str, end: str,
     for d in _dates(start, end):
         well = store["days"].get(d, {})
         row = {"date": d, **{k: well.get(k) for k in WELLNESS}}
-        row["training"] = [_activity_line(a) for a in store["activities"].values() if a["date"] == d]
+        strava = [s for s in store.get("strava", {}).values() if s["date"] == d]
+        row["training"] = []
+        for a in (a for a in store["activities"].values() if a["date"] == d):
+            s = _match(a, strava)
+            extra = _strava_extra(s) if s else ""
+            row["training"].append(_activity_line(a) + (f" | Strava: {extra}" if extra else ""))
+            if s:
+                strava.remove(s)
+        row["training"] += [_strava_line(s) for s in strava]
         row["training"] += [f"QuickCoach: {s['title']} {s['done']}/{s['total']}" for s in sessions if s["date"] == d]
         row["notes"] = [f"{n.at:%H:%M} {n.text}" for n in notes or [] if n.at.date().isoformat() == d]
         rows.append(row)

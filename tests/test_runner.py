@@ -135,21 +135,6 @@ def test_status_prompt_without_garmin():
 import pytest
 
 
-@pytest.mark.parametrize("strava, has_server", [(True, True), (False, False)])
-def test_strava_mcp_only_when_enabled(strava, has_server):
-    kw = agent_options_kwargs(repo="/repo", model="sonnet", budget_usd=0.25, strava=strava)
-    assert ("strava" in kw.get("mcp_servers", {})) is has_server
-    strava_tools = {t for t in kw["allowed_tools"] if t.startswith("mcp__strava__")}
-    assert bool(strava_tools) is has_server
-
-
-def test_strava_server_and_tools_are_pinned():
-    kw = agent_options_kwargs(repo="/repo", model="sonnet", budget_usd=0.25, strava=True)
-    assert kw["mcp_servers"]["strava"] == {"type": "http", "url": "https://mcp.strava.com/mcp"}
-    assert {t for t in kw["allowed_tools"] if t.startswith("mcp__")} == {
-        "mcp__strava__list_activities", "mcp__strava__get_activity_performance"}
-
-
 def test_tool_calls_lists_tool_use_names():
     from runtime.runner import tool_calls
     msg = SimpleNamespace(content=[SimpleNamespace(text="hi"),
@@ -173,16 +158,61 @@ STRAVA_CTX = {"history_days": 28, "baselines": {}, "readiness": {}, "readiness_e
        "timeline": [{"date": "2026-11-22", "training": []}, {"date": "2026-12-05", "training": []}]}
 
 
-@pytest.mark.parametrize("strava, present", [(True, True), (False, False)])
-def test_fitness_prompt_asks_for_strava_only_when_enabled(strava, present):
-    p = build_fitness_prompt(CHANGES, "snap.json", context=STRAVA_CTX, strava=strava)
-    assert ("mcp__strava__list_activities" in p) is present
+def test_main_run_has_no_strava():
+    kw = agent_options_kwargs(repo="/r", model="sonnet", budget_usd=0.5)
+    assert "mcp_servers" not in kw
+    assert not [t for t in kw["allowed_tools"] if t.startswith("mcp__")]
 
 
-def test_strava_instruction_covers_timeline_range():
-    p = build_fitness_prompt(CHANGES, "snap.json", context=STRAVA_CTX, strava=True)
-    assert "2026-11-22" in p and "2026-12-05" in p
+def test_strava_fetch_options_are_minimal():
+    from runtime.runner import strava_fetch_options
+    kw = strava_fetch_options("/r")
+    assert kw["model"] == "haiku"
+    assert kw["allowed_tools"] == ["mcp__strava__list_activities"]
+    assert kw["mcp_servers"] == {"strava": {"type": "http", "url": "https://mcp.strava.com/mcp"}}
+    assert kw["setting_sources"] == []
+    assert kw["max_turns"] <= 3
 
 
-def test_turn_limit_leaves_room_for_strava():
-    assert agent_options_kwargs(repo="/r", model="sonnet", budget_usd=0.5, strava=True)["max_turns"] >= 20
+def test_strava_fetch_prompt_names_range():
+    from runtime.runner import strava_fetch_prompt
+    p = strava_fetch_prompt("2026-11-22", "2026-12-05")
+    assert "2026-11-22T00:00:00" in p and "2026-12-05T23:59:59" in p and "use_preferred_units" in p
+
+
+LIST_RESULT = '{"activities": [], "value_units": {"distance": "miles"}}'
+
+
+@pytest.mark.parametrize("content", [LIST_RESULT, [{"type": "text", "text": LIST_RESULT}]])
+def test_strava_result_reads_tool_output(content):
+    from runtime.runner import strava_result
+    msgs = [SimpleNamespace(content=[SimpleNamespace(id="t1", name="mcp__strava__list_activities", input={})]),
+            SimpleNamespace(content=[SimpleNamespace(tool_use_id="t1", content=content, is_error=False)])]
+    assert strava_result(msgs) == {"activities": [], "value_units": {"distance": "miles"}}
+
+
+def test_strava_result_none_on_error_or_missing():
+    from runtime.runner import strava_result
+    err = [SimpleNamespace(content=[SimpleNamespace(id="t1", name="mcp__strava__list_activities", input={})]),
+           SimpleNamespace(content=[SimpleNamespace(tool_use_id="t1", content="auth failed", is_error=True)])]
+    assert strava_result(err) is None
+    assert strava_result([]) is None
+
+
+WEATHER = {"high_f": 61, "low_f": 45, "morning_7_to_9": {"temp_f": "44-46"}, "rain_from": "14:00"}
+
+
+def test_morning_prompt_has_body_weather_and_shape():
+    from runtime.runner import build_morning_prompt
+    p = build_morning_prompt(STRAVA_CTX, WEATHER)
+    assert '"rain_from": "14:00"' in p
+    assert "2026-12-05" in p  # timeline rows
+    assert "Good morning" in p
+    assert "sleep_h" in p  # the not-synced-yet rule names the field it checks
+    assert "Do not suggest workouts" in p
+
+
+def test_morning_prompt_without_weather_says_so():
+    from runtime.runner import build_morning_prompt
+    p = build_morning_prompt(STRAVA_CTX, None, weather_error="timeout")
+    assert "Forecast unavailable (timeout)" in p
