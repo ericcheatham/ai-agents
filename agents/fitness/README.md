@@ -19,7 +19,7 @@ Code lines everything up by date and computes baselines (28-day medians), load (
 ```mermaid
 flowchart TD
     You([You on Telegram]) -->|/report, /morning, notes, /tr| Bot
-    Clock([7:00 daily job]) --> Bot
+    Clock([9:30 daily job]) --> Bot
 
     subgraph Fly["Fly.io machine (1GB)"]
         Bot[runtime/bot.py]
@@ -55,7 +55,7 @@ Code does everything deterministic: fetching, diffing, aligning by date, baselin
 
 | Message | What happens | Cost |
 |---|---|---|
-| 7:00 daily | morning check-in: sleep, readiness, HRV/RHR, recovery, weather; tests hypotheses | ~$0.10 (Sonnet) |
+| 9:30 daily | morning check-in: sleep, readiness, HRV/RHR, recovery, weather; tests hypotheses | ~$0.10 (Sonnet) |
 | `/morning` | the same check-in, now | ~$0.10 |
 | `/report` | reads QuickCoach + Garmin + Strava, full analysis, tests hypotheses, then sends the hypothesis chart | ~$0.10 |
 | any text | saved as a note; replies `Status: <label>` with why | ~$0.05–0.10 |

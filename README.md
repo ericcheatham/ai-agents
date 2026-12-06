@@ -4,7 +4,7 @@ Personal agents that work for Eric and report over Telegram. Each agent's behavi
 
 | Agent | Status | What it does |
 |---|---|---|
-| [fitness](agents/fitness/README.md) | Deployed on Fly | Reads QuickCoach, Garmin and Strava, sends a 7:00 morning check-in, analyzes training and recovery on `/report`, learns patterns, answers notes with a status |
+| [fitness](agents/fitness/README.md) | Deployed on Fly | Reads QuickCoach, Garmin and Strava, sends a 9:30 morning check-in, analyzes training and recovery on `/report`, learns patterns, answers notes with a status |
 | [job-hunt](agents/job-hunt/README.md) | Spec only | Finds roles, tracks the pipeline, sends a weekday digest |
 
 ## How it fits together

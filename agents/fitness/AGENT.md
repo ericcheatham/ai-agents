@@ -6,7 +6,7 @@ Training analyst. Reads what you actually did and how your body responded, spots
 
 ## Schedule
 
-- 7:00 every morning (and `/morning`): a check-in on last night's sleep, readiness, HRV and resting HR, recovery, and the day's weather. It tests the new day against open hypotheses.
+- 0930 every morning (and `/morning`): a check-in on last night's sleep, readiness, HRV and resting HR, recovery, and the day's weather. It tests the new day against open hypotheses.
 - `/report` on demand: the full analysis.
 - A status reply to each note.
 

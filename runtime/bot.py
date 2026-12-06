@@ -28,9 +28,9 @@ from tools.strava.store import merge_strava, parse_activities
 from tools.weather.forecast import fetch_forecast
 
 log = logging.getLogger("bot")
-MORNING_AT = time(7, 0, tzinfo=ZoneInfo("America/New_York"))
+MORNING_AT = time(9, 30, tzinfo=ZoneInfo("America/New_York"))
 HELP = ("Fitness bot\n/status: last QuickCoach read\n/report: read QuickCoach + Garmin and analyze\n"
-        "/morning: the 7:00 check-in now (sleep, readiness, weather)\n"
+        "/morning: the morning check-in now (sleep, readiness, weather)\n"
         "/tr 46: log today's Garmin Training Readiness (or /tr 2026-12-04 52)\n"
         "Any other text: saved as a note; I reply with your current status")
 
@@ -261,7 +261,7 @@ async def morning_job(context: ContextTypes.DEFAULT_TYPE) -> None:
 
 def schedule_morning(app) -> None:
     if app.job_queue is None:  # python-telegram-bot without its job-queue extra
-        log.warning("morning: no job queue, the 7:00 check-in won't run")
+        log.warning("morning: no job queue, the morning check-in won't run")
         return
     app.job_queue.run_daily(morning_job, time=MORNING_AT, name="morning")
 

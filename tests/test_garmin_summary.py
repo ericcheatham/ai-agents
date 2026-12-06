@@ -59,3 +59,12 @@ def test_errors_and_empty_responses_are_reported_separately():
     s = summarize(raw)
     assert s["missing"] == ["sleep", "hrv"]
     assert s["errors"] == {"sleep": "Garmin GET /sleep failed (HTTP 403): blocked", "hrv": "empty response"}
+
+
+def test_records_without_calendar_date_are_skipped():
+    # Seen at 7:00: an unfinished record has calendarDate null, which broke sorting the dates.
+    from tools.garmin.summary import summarize
+    raw = {"daily": {"data": [{"calendarDate": "2026-12-05"}, {"calendarDate": None}]},
+           "sleep": [{"calendarDate": None, "sleepTimeSeconds": 100}, {"calendarDate": "2026-12-06"}],
+           "hrv": {"hrvSummaries": [{"calendarDate": None}]}, "activities": []}
+    assert [d["date"] for d in summarize(raw)["days"]] == ["2026-12-05", "2026-12-06"]

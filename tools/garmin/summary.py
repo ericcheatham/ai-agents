@@ -35,10 +35,10 @@ def summarize(raw: dict) -> dict:
     errors = {n: raw[n]["error"] if isinstance(raw.get(n), dict) and "error" in raw[n] else "empty response"
               for n in missing}
 
-    daily = {d["calendarDate"]: d for d in (_get(_ok(raw, "daily"), "data") or [])}
-    sleep = {s["calendarDate"]: s for s in (_ok(raw, "sleep") or [])}
+    daily = {d["calendarDate"]: d for d in (_get(_ok(raw, "daily"), "data") or []) if d.get("calendarDate")}
+    sleep = {s["calendarDate"]: s for s in (_ok(raw, "sleep") or []) if s.get("calendarDate")}
     hrv_list = _get(_ok(raw, "hrv"), "hrvSummaries") or []
-    hrv = {h["calendarDate"]: h for h in hrv_list}
+    hrv = {h["calendarDate"]: h for h in hrv_list if h.get("calendarDate")}
 
     days = []
     for date in sorted(set(daily) | set(sleep) | set(hrv)):

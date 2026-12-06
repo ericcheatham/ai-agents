@@ -32,7 +32,7 @@ def test_logged_value_records_time_only_for_today():
     assert logged_value("2026-12-04", 52, "2026-12-05", "16:02") == {"score": 52, "at": None}
 
 
-def test_morning_is_scheduled_daily_at_7_new_york():
+def test_morning_is_scheduled_daily_at_9_30_new_york():
     from datetime import time
     from zoneinfo import ZoneInfo
 
@@ -45,4 +45,4 @@ def test_morning_is_scheduled_daily_at_7_new_york():
             calls.append((time, name))
 
     schedule_morning(type("App", (), {"job_queue": FakeQueue()})())
-    assert calls == [(time(7, 0, tzinfo=ZoneInfo("America/New_York")), "morning")]
+    assert calls == [(time(9, 30, tzinfo=ZoneInfo("America/New_York")), "morning")]

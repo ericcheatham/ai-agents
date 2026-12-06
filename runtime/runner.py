@@ -90,7 +90,7 @@ def build_morning_prompt(context: dict | None, weather: dict | None, garmin_erro
                          weather_error: str | None = None) -> str:
     sky = (f"Weather today (Open-Meteo forecast for Brooklyn, computed in code): {json.dumps(weather)}"
            if weather else f"Forecast unavailable ({weather_error or 'unknown'}). Say so in one short line.")
-    return f"""Run the fitness agent's 7:00 morning check-in. Follow agents/fitness/AGENT.md, shared/knowledge-rules.md, and the knowledge files in agents/fitness/knowledge/.
+    return f"""Run the fitness agent's morning check-in. Follow agents/fitness/AGENT.md, shared/knowledge-rules.md, and the knowledge files in agents/fitness/knowledge/.
 
 Garmin, Strava (when connected) and the forecast were pulled for you just now. QuickCoach was not read; the last session below comes from the saved snapshot.
 
